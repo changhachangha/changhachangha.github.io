@@ -140,3 +140,15 @@
 1. 보고서 커밋 → Wave 0(리팩터·리네임, index.html 바이트 동일 검증) → Wave 1(챕터 4개, 챕터별 완결: 작성→SVG→윤문→check) → B5 연쇄 갱신 → Wave 2 기능 → 최종 --check/--stats/브라우저 확인.
 2. **리스크**: 4챕터 ≈ 2.6만자+SVG ~16개가 최대 작업량. 시간 부족 시 `routine`을 백로그 이월하되 pages/nav/home은 실제 추가된 챕터만 반영.
 3. **주의**: ch15 extra의 TPO·백테스트 섹션은 삭제하지 않고 개요로 남겨 신규 챕터와 상호 링크(기존 주장 보존 규칙).
+
+---
+
+## 6. 실행 결과 (완료)
+
+- **Wave 0 완료**: `build.py`가 `pages` 인덱스 대신 페이지 id로 `chapters/{pid}.html`을 매핑. 파셜·이미지 디렉터리 전량 id 기반으로 리네임. 리팩터 단계에서 `index.html` 바이트 동일 확인 후 커밋.
+- **Wave 1 완료**: `profile`(6,154자) · `markets`(5,055자) · `risk`(5,001자) · `routine`(4,856자) 추가, SVG 17개 신규 제작, 각주+출처+색인(LEX) 포함. `실전` 그룹 신설, lexicon 20·notes 21로 재번호, home 카드·구조표·면책 문구, map·extra·indicators·relations 상호 링크 갱신. 색인 138→166.
+- **윤문/맞춤법**: 신규 4챕터 em dash 전량 제거(하우스 규약), 맞춤법 검사 4회 실행 후 실수정만 반영 — `기대값`→`기댓값`(기존 챕터 표기와 통일), `틀려지는`→`깨지는`, `묻는 질문`→`문항`, `하회`→`종가가 깨면`, `수량이 작아지고`→`줄고`, 조사·쉼표 오류 3건. 도메인 용어(POC·펀딩비·미결제약정·오더블록 등)와 관용 표기는 유지.
+- **Wave 2 완료**: C1 본문 전문 검색(h3 단위 런타임 인덱스, 스니펫+`#page/sec` 딥링크), C2 섹션 딥링크(`#page/sec-id` 파싱·렌더 후 scrollIntoView·data-scroll 클릭 시 pushState), C3 SEO 번들(description·canonical·OG·twitter·theme-color·favicon.svg·robots.txt·sitemap.xml·404.html·JSON-LD Book), C4 인쇄 CSS(사이드바·메모 숨김, 전 페이지 출력 — A4 PDF 생성 확인), C5 localStorage 파싱/쓰기 전면 try/catch(`loadRead`·`saveKey` 도입).
+- **검증**: `build.py --check` errors 0 / warnings 0, 전 챕터 길이 범위 내. Playwright 실브라우저 확인 — `#risk/sec-risk-3` 직접 진입, 검색 딥링크 이동, 손상된 localStorage에서 렌더 생존, JS 오류 0.
+- **GitNexus**: h5plain 인덱스 루트가 `~`이고 HTML 내 `<script>`는 심볼 추출 대상이 아니라 `impact`/`detect_changes` 미적용(이전 세션과 동일 사유).
+- **남은 것**: Wave 3 백로그 전체(CI, 스크롤스파이, 팝오버, a11y 등), `routine`이 목표 하단(4,856자) 근처라 향후 사례 추가 여지.

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 320" font-family="IBM Plex Sans KR, sans-serif">
+  <rect width="700" height="320" fill="#f7f1e6"/>
+
+  <text x="40" y="30" fill="#4a453c" font-size="12" font-weight="600">프로파일의 해부 · profile anatomy</text>
+  <text x="40" y="46" fill="#8a7f70" font-size="10.5">POC · 가치영역(VAH/VAL) · HVN · LVN</text>
+
+  <!-- 가격 눈금 -->
+  <g fill="#8a7f70" font-size="10">
+    <text x="60" y="66">108</text>
+    <text x="60" y="88">107</text>
+    <text x="60" y="110">106</text>
+    <text x="60" y="132">105</text>
+    <text x="60" y="154">104</text>
+    <text x="60" y="176">103</text>
+    <text x="60" y="198">102</text>
+    <text x="60" y="220">101</text>
+    <text x="60" y="242">100</text>
+    <text x="60" y="264">99</text>
+    <text x="60" y="286">98</text>
+  </g>
+
+  <!-- 가치영역 음영: 99~105 -->
+  <rect x="100" y="99" width="420" height="176" fill="#2c5a4c" opacity="0.07"/>
+
+  <!-- 히스토그램 -->
+  <rect x="100" y="55"  width="24"  height="18" fill="#8a7f70" opacity="0.55"/>
+  <rect x="100" y="77"  width="58"  height="18" fill="#8a7f70" opacity="0.55"/>
+  <rect x="100" y="99"  width="140" height="18" fill="#2c5a4c" opacity="0.6"/>
+  <rect x="100" y="121" width="210" height="18" fill="#2c5a4c" opacity="0.6"/>
+  <rect x="100" y="143" width="290" height="18" fill="#2c5a4c" opacity="0.6"/>
+  <rect x="100" y="165" width="420" height="18" fill="#b08948"/>
+  <rect x="100" y="187" width="330" height="18" fill="#2c5a4c" opacity="0.6"/>
+  <rect x="100" y="209" width="250" height="18" fill="#2c5a4c" opacity="0.6"/>
+  <rect x="100" y="231" width="160" height="18" fill="#2c5a4c" opacity="0.6"/>
+  <rect x="100" y="253" width="46"  height="18" fill="#8a7f70" opacity="0.55"/>
+  <rect x="100" y="275" width="20"  height="18" fill="#8a7f70" opacity="0.55"/>
+
+  <!-- 경계선 -->
+  <line x1="100" y1="99"  x2="540" y2="99"  stroke="#8f3d3a" stroke-width="1.4" stroke-dasharray="6,4"/>
+  <line x1="100" y1="275" x2="540" y2="275" stroke="#8f3d3a" stroke-width="1.4" stroke-dasharray="6,4"/>
+
+  <!-- 라벨 -->
+  <text x="555" y="103" fill="#8f3d3a" font-size="10.5" font-weight="600">VAH 106 · 가치영역 위 경계</text>
+  <text x="530" y="178" fill="#b08948" font-size="10.5" font-weight="600">POC 103 · 최다 거래량</text>
+  <text x="555" y="279" fill="#8f3d3a" font-size="10.5" font-weight="600">VAL 98 · 가치영역 아래 경계</text>
+  <text x="170" y="70" fill="#4a453c" font-size="10">LVN — 거래가 빈 대역(빠른 통과)</text>
+  <text x="150" y="160" fill="#4a453c" font-size="10">HVN — 거래가 몰린 대역(느린 통과)</text>
+
+  <!-- 가치영역 라벨 -->
+  <text x="350" y="120" fill="#2c5a4c" font-size="10" font-weight="600">가치영역 ≈ 거래량 70%</text>
+</svg>

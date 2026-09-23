@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 320" font-family="IBM Plex Sans KR, sans-serif">
+  <rect width="700" height="320" fill="#f7f1e6"/>
+
+  <text x="40" y="30" fill="#4a453c" font-size="12" font-weight="600">톱다운의 깔때기 · top-down funnel</text>
+  <text x="40" y="46" fill="#8a7f70" font-size="10.5">국면 → 구역 → 방아쇠 — 큰 것부터 좁혀 온다</text>
+
+  <!-- 깔때기 3단 -->
+  <path d="M120 80 L580 80 L470 160 L230 160 Z" fill="#2c5a4c" opacity="0.15"/>
+  <path d="M230 160 L470 160 L420 230 L280 230 Z" fill="#2c5a4c" opacity="0.3"/>
+  <path d="M280 230 L420 230 L375 285 L325 285 Z" fill="#b08948" opacity="0.55"/>
+
+  <!-- 라벨 -->
+  <text x="350" y="112" fill="#4a453c" font-size="12" font-weight="600" text-anchor="middle">국면 · regime</text>
+  <text x="350" y="130" fill="#8a7f70" font-size="9.5" text-anchor="middle">추세인가 레인지인가 — 어떤 도구가 켜지는가</text>
+  <text x="350" y="188" fill="#4a453c" font-size="12" font-weight="600" text-anchor="middle">구역 · zone</text>
+  <text x="350" y="206" fill="#8a7f70" font-size="9.5" text-anchor="middle">어디서 — 지지·가치영역·오더블록</text>
+  <text x="350" y="258" fill="#f7f1e6" font-size="11" font-weight="600" text-anchor="middle">방아쇠 · trigger</text>
+  <text x="350" y="278" fill="#4a453c" font-size="9" text-anchor="middle">언제 — BOS·스프링 회수·캔들 신호</text>
+
+  <!-- 역순 경고 -->
+  <text x="60" y="300" fill="#8f3d3a" font-size="9.5">역순의 사고: 방아쇠부터 보면 모든 자리가 기회로 보인다</text>
+  <text x="460" y="300" fill="#8a7f70" font-size="9.5">상위 = 국면, 하위 = 실행 · HTF→LTF</text>
+</svg>

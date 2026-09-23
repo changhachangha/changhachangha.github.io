@@ -1,0 +1,103 @@
+<!-- CHAPTER 18 · risk -->
+<!-- LEX: [{"t":"기댓값","k":"언어","p":"risk","aka":"expectancy 평균 R","d":"승률과 손익비의 합성 점수. 기법의 진짜 성적표."},{"t":"고정비율","k":"언어","p":"risk","aka":"fixed fractional % risk","d":"매매마다 자본의 일정 비율만 위험에 거는 사이징."},{"t":"켈리 기준","k":"언어","p":"risk","aka":"Kelly criterion half-Kelly","d":"기댓값이 정하는 이론적 최대 비율. 실전에는 너무 커서 절반 이하로 깎는다."},{"t":"드로다운","k":"언어","p":"risk","aka":"drawdown DD 고점 대비 낙폭","d":"자본 곡선 고점에서 저점까지의 낙폭. 회복에는 더 큰 수익률이 필요하다."},{"t":"틸트","k":"언어","p":"risk","aka":"tilt 복수매매 revenge trading","d":"손실 뒤 판단이 무너져 규칙을 벗어나는 상태."},{"t":"구조 손절","k":"구조","p":"risk","aka":"structure stop invalidation stop","d":"시나리오가 깨지는 가격에 두는 손절. 거리는 구조가 정한다."},{"t":"ATR 손절","k":"지표","p":"risk","aka":"ATR stop 변동성 손절","d":"변동성 단위로 거리를 두는 손절. 구조와 무관하게 균일한 폭."}] -->
+
+        <div class="crumb">Chapter 18</div>
+        <h2 class="page-title">리스크와 자금관리</h2>
+        <p class="lede">방향을 맞히는 일과 돈을 지키는 일은 다른 문제다. 앞의 챕터가 "어디서 들어가는가"를 다뤘다면, 이 챕터는 "얼마나 걸고 언제 나오는가"를 다룬다. 기법이 시장을 읽는 문법이라면 리스크는 계좌가 시장에 남는 문법이다.</p>
+
+        <div class="chapter-summary"><b>요약.</b> 맞는 거래만으로는 계좌가 버티지 못한다. 크기가 없으면 방향만으로는 부족하다. 손절 거리를 1R로 두는 R 단위와, 승률·손익비를 합성하는 기댓값이 기법의 성적표다. 포지션 크기는 고정비율로 정하고 손절 거리로 역산하며, 이론적 최대치인 켈리는 함정이다. 손절은 구조가 정한 무효화 가격에 두거나 변동성 단위로 둔다. 드로다운의 비대칭 수학과 연패의 확률이 왜 작은 크기가 생존인지를 보여주고, 마지막으로 규칙이 아니라 장치로 막아야 하는 심리의 자리를 본다.</div>
+
+        <nav class="chapter-toc">
+          <div class="toc-title">이 챕터에서</div>
+          <ol>
+            <li><a data-scroll="sec-risk-1">엣지와 생존 · 확률보다 크기</a></li>
+            <li><a data-scroll="sec-risk-2">R 단위와 기댓값 · 기법의 성적표</a></li>
+            <li><a data-scroll="sec-risk-3">포지션 사이징 · 고정비율과 역산</a></li>
+            <li><a data-scroll="sec-risk-4">손절 설계 · 구조 손절과 ATR 손절</a></li>
+            <li><a data-scroll="sec-risk-5">드로다운과 연패 · 비대칭의 수학</a></li>
+            <li><a data-scroll="sec-risk-6">심리 · 규칙이 무너지는 자리</a></li>
+            <li><a data-scroll="sec-risk-7">한계 · 규칙이 지켜지지 않는 이유</a></li>
+          </ol>
+        </nav>
+
+        <h3 id="sec-risk-1">엣지와 생존 · 확률보다 크기</h3>
+        <p>기술적 분석의 챕터들은 "맞을 확률을 조금이라도 올리는가"를 묻는다. 리스크는 다른 질문이다. "틀렸을 때 얼마를 잃는가". 맞을 확률이 높아도 틀릴 때의 크기가 크면 계좌는 버티지 못하고, 반대로 확률이 낮아도 틀릴 때 작게 잃으면 오래 살아남는다. 방향의 문제와 크기의 문제는 독립적이고, 계좌를 결정하는 것은 둘의 곱이다.</p>
+        <p>생존이 첫 목표인 이유는 단순하다. 파산<sup class="fnref" id="fnref-risk-1"><a data-scroll="fn-risk-1">1</a></sup>하면 다음 게임이 없다. 엣지<sup class="fnref" id="fnref-risk-2"><a data-scroll="fn-risk-2">2</a></sup>가 있어도 표본이 쌓이기 전에 자본이 먼저 닿으면 기댓값은 실현되지 않는다. 그래서 이 챕터의 모든 규칙은 하나의 명제로 귀결된다. 어떤 단일 거래도, 어떤 연속된 실패도 계좌를 끝내지 못하게 크기를 정한다.</p>
+        <p>이 명제가 앞의 챕터들과 만나는 지점이 있다. 시나리오+무효화 프레임은 "틀리는 가격"을 미리 정하게 하고, 리스크는 그 가격까지의 거리를 계좌의 언어로 바꾼다. 읽는 문법이 지키는 문법 없이는 오래가지 못한다. 정확한 진입도 한 번의 큰 손실 앞에서는 무의미하다.</p>
+
+        <h3 id="sec-risk-2">R 단위와 기댓값 · 기법의 성적표</h3>
+        <p>크기를 재려면 단위가 필요하다. Van Tharp의 R 단위는 손절 거리를 1로 둔다. 진입가에서 무효화 가격까지의 거리가 1R이고, 결과는 그 배수로 적는다. 2R 수익은 손절 거리의 두 배를 번 것이고 −1R은 계획대로 나온 손실이다. 이 단위가 있으면 종목·가격대·레버리지가 다른 거래들이 같은 자 위에 선다<sup class="cit"><a data-scroll="src-risk-1">[1]</a></sup>.</p>
+        <figure class="fig">
+          <img src="images/risk/r-multiples.svg" alt="진입가와 손절까지의 거리를 1R로 두고 결과를 R 배수로 기록하는 도식: 여러 거래의 결과가 같은 자 위에 선다" loading="lazy" />
+          <figcaption>그림 1. R 단위. 손절 거리를 1로 두면 모든 거래가 같은 자로 기록된다.
+            <span class="src">출처: 자체 제작</span></figcaption>
+        </figure>
+        <p>기댓값<sup class="fnref" id="fnref-risk-3"><a data-scroll="fn-risk-3">3</a></sup>은 이 단위의 평균이다. 승률과 손익비를 따로 보지 않고 "한 번 할 때 평균 몇 R을 가져오는가"로 합성한다. 승률 40%에 평균 +2R 수익·−1R 손실이면 기댓값은 +0.2R. 이것이 그 기법의 진짜 성적표다. 이 핸드북의 시나리오+무효화 프레임이 R 단위와 자연스럽게 맞물리는 이유가 여기 있다. 무효화 가격이 곧 1R의 정의다. 시나리오가 서야 기댓값을 계산할 수 있고, 기댓값이 양수여야 그 시나리오를 반복할 근거가 생긴다.</p>
+
+        <h3 id="sec-risk-3">포지션 사이징 · 고정비율과 역산</h3>
+        <p>사이징의 표준은 고정비율<sup class="fnref" id="fnref-risk-4"><a data-scroll="fn-risk-4">4</a></sup>이다. 매매마다 계좌의 일정 비율(흔히 1~2%)만 위험에 건다. 크기는 거꾸로 구한다. 위험 금액(계좌×비율)을 손절 거리로 나누면 수량이 나온다. 손절이 멀면 수량이 줄고 손절이 가까우면 늘어난다. 위험 금액은 고정이고 수량이 변수다. Elder의 2% 규칙(한 거래의 위험 ≤ 자본의 2%)과 6% 규칙(한 달 총 위험 ≤ 6%)이 이 관행을 숫자로 못 박은 것이다<sup class="cit"><a data-scroll="src-risk-2">[2]</a></sup>.</p>
+        <figure class="fig">
+          <img src="images/risk/sizing.svg" alt="같은 위험 금액에 대해 손절이 가까우면 큰 수량, 손절이 멀면 작은 수량이 되는 역산 도식" loading="lazy" />
+          <figcaption>그림 2. 역산. 위험 금액이 고정이면 수량은 손절 거리의 역수다.
+            <span class="src">출처: 자체 제작</span></figcaption>
+        </figure>
+        <p>이론적 최대치는 켈리 기준<sup class="fnref" id="fnref-risk-5"><a data-scroll="fn-risk-5">5</a></sup>이 내놓는다. 기댓값이 정하는 장기 성장 최적 비율이다. 문제는 그 비율이 실전에서 너무 크다는 것이다. 켈리는 기댓값 추정이 정확하다고 가정하는데 추정은 틀리고, 틀린 추정 위에서의 최대 비율은 드로다운을 견딜 수 없는 크기로 만든다. 그래서 실전 관행은 절반 이하(half-Kelly)로 깎거나 아예 고정비율에 머무른다. 최적은 아니지만 견딜 수 있는 쪽을 택하는 것이 이 챕터의 일관된 선택이다<sup class="cit"><a data-scroll="src-risk-1">[1]</a></sup>.</p>
+
+        <h3 id="sec-risk-4">손절 설계 · 구조 손절과 ATR 손절</h3>
+        <p>손절 위치는 두 계통이 있다. 구조 손절<sup class="fnref" id="fnref-risk-6"><a data-scroll="fn-risk-6">6</a></sup>은 시나리오가 틀리는 자리에 둔다. 스프링 회수 뒤 다시 저점을 깨면 가설이 죽은 것이니 그 아래가 손절이다. 이 챕터 이전의 모든 챕터가 정의해 온 무효화 가격이 여기서 손절이 된다. ATR 손절은 구조와 무관하게 변동성의 몇 배만큼 거리를 둔다. 시끄러운 시장에 넓게, 조용한 시장에 좁게. 균일한 폭이 장점이자, 구조가 무의미한 자리에 손절이 놓일 수 있다는 게 약점이다.</p>
+        <p>둘은 사이징과 한 몸이다. 구조 손절이 멀게 잡히는 자리에서는 수량이 줄고, 좁게 잡히면 늘어난다. 그래서 "좁은 손절 = 효율"이라는 직관은 절반만 맞다. 좁으면 노이즈에 걸려 −1R을 자주 기록한다. 손절의 자리는 기법이 정하고, 크기는 리스크가 정한다. 이 분업이 무너지는 지점이 곧 다음 절의 주제다.</p>
+
+        <h3 id="sec-risk-5">드로다운과 연패 · 비대칭의 수학</h3>
+        <p>손실과 회복은 비대칭이다. 10% 잃으면 11%로 회복되지만, 50% 잃으면 100%를 벌어야 원점이다. 드로다운<sup class="fnref" id="fnref-risk-7"><a data-scroll="fn-risk-7">7</a></sup>이 깊을수록 회복에 필요한 수익률은 가파르게 커진다. 이 비대칭이 "크게 베는 한 번"을 용납하지 않는 수학적 이유다.</p>
+        <figure class="fig">
+          <img src="images/risk/drawdown-math.svg" alt="손실률에 따라 회복에 필요한 수익률이 가파르게 커지는 곡선: 10%는 11%, 50%는 100%" loading="lazy" />
+          <figcaption>그림 3. 비대칭의 수학. 손실이 커질수록 회복에 필요한 수익률은 더 빠르게 커진다.
+            <span class="src">출처: 자체 제작</span></figcaption>
+        </figure>
+        <p>연패는 같은 이야기의 시간 축 버전이다. 승률 50%의 기법도 5연패는 흔하고 10연패도 표본이 쌓이면 온다. 고정비율이 여기서 힘을 쓴다. 잃을수록 위험 금액이 줄어 자동으로 몸을 사리고, 벌면 늘어 회복을 돕는다. 반대로 손실을 메우려 크기를 키우는 마틴게일<sup class="fnref" id="fnref-risk-8"><a data-scroll="fn-risk-8">8</a></sup>은 연패의 끝에서 파산과 만난다. 연패는 이론이 아니라 일정이고, 그 일정 안에서 살아남는 크기만이 정당하다.</p>
+        <p>수치로 보면 직관과 멀어진다. 승률 50%에서 10연패가 한 번이라도 나올 확률은 거래가 수백 번 쌓이면 경험할 만한 사건이 되고, 그 10연패를 1% 위험으로 겪으면 계좌는 약 10% 줄지만 5% 위험으로 겪으면 40% 가까이 준다. 같은 기법, 같은 운인데 크기 하나가 다른 결말을 만든다. 기법이 좋아도 크기가 크면 일정이 기법을 삼킨다. 드로다운의 비대칭과 연패의 일정이 합쳐져 "작게 베는 것"이 방어가 아니라 기본값이 된다.</p>
+
+        <h3 id="sec-risk-6">심리 · 규칙이 무너지는 자리</h3>
+        <p>규칙은 서 있는데 실행이 무너진다. 손실 뒤 판단이 무너져 규칙을 벗어나는 상태를 틸트<sup class="fnref" id="fnref-risk-9"><a data-scroll="fn-risk-9">9</a></sup>라 한다. 잃은 것을 되찾으려는 복수매매가 대표적이다. 손실 확정을 미루는 손실 회피는 계획된 −1R을 계획 없는 −3R로 바꾼다. 확신이 큰 자리에서 크기가 커지는 것도 같은 계열이다. 확신은 기댓값이 아니라 감정이고, 감정으로 키운 크기는 예외를 만든다<sup class="cit"><a data-scroll="src-risk-2">[2]</a></sup>.</p>
+        <figure class="fig">
+          <img src="images/risk/tilt-loop.svg" alt="손실 → 틸트 → 규칙 이탈 → 더 큰 손실로 돌아오는 순환 고리와 장치(하루 손실 한도)가 고리를 끊는 지점" loading="lazy" />
+          <figcaption>그림 4. 틸트의 순환. 고리는 의지가 아니라 장치(사전 손실 한도)로 끊는다.
+            <span class="src">출처: 자체 제작</span></figcaption>
+        </figure>
+        <p>Elder가 중독 치료 모델을 빌려 온 이유가 여기 있다. 문제는 모르는 것이 아니라 멈추지 못하는 것이다. 그래서 심리의 답은 규칙을 더 세우는 것이 아니라 장치를 세우는 것이다. 하루 손실 한도를 미리 정해 닿으면 종료하고, 연패가 n회면 강제로 쉬고, 크기는 계산식이 정하고 손이 못 바꾸게 한다. 의지는 변수지만 장치는 상수다.</p>
+
+        <h3 id="sec-risk-7">한계 · 규칙이 지켜지지 않는 이유</h3>
+        <p>리스크 관리의 패배는 지식의 패배가 아니라 지속의 패배다. 첫째, 표본이 쌓이기 전에 결과를 판단한다. 5연패에 기법을 버리면 기댓값은 영원히 미확정이다. 둘째, 인샘플에 맞춘 규칙은 처음 만나는 구간에서 무너진다. 셋째, 크기가 커지면 지켜지던 규칙이 무너진다. 작을 때 되던 것이 클 때 되지 않는 것은 기법의 문제가 아니라 체감의 문제다. 그래서 리스크는 배우는 과목이 아니라 유지하는 습관에 가깝고, 이 챕터의 모든 규칙도 읽는 것으로는 완성되지 않는다. <a href="#routine">19 루틴과 복기</a>가 이 규칙들을 일상 절차로 옮기는 다음 칸이다.</p>
+
+        <div class="footnotes">
+          <div class="fn-title">용어 각주</div>
+          <ol>
+            <li id="fn-risk-1"><b>파산 위험(risk of ruin)</b>: 연속된 손실로 자본이 소진되거나 회복 불가능해질 확률. 크기 규칙이 최소화하려는 대상.
+              <a class="fnback" data-scroll="fnref-risk-1">↩</a></li>
+            <li id="fn-risk-2"><b>엣지(edge)</b>: 반복하면 기댓값이 양수인 우위. 리스크 관리는 엣지가 없으면 의미가 없고, 엣지가 있어도 생존이 선행이다.
+              <a class="fnback" data-scroll="fnref-risk-2">↩</a></li>
+            <li id="fn-risk-3"><b>기댓값(expectancy)</b>: (승률×평균 수익) − (패율×평균 손실), R 단위로는 "한 거래의 평균 R". 기법을 비교하는 공용 자.
+              <a class="fnback" data-scroll="fnref-risk-3">↩</a></li>
+            <li id="fn-risk-4"><b>고정비율(fixed fractional)</b>: 매매마다 계좌의 일정 비율만 위험에 거는 사이징. 잃으면 위험 금액이 줄고 벌면 늘어 자기조절이 내장된다.
+              <a class="fnback" data-scroll="fnref-risk-4">↩</a></li>
+            <li id="fn-risk-5"><b>켈리 기준(Kelly criterion)</b>: 기댓값과 승률이 정하는 장기 성장률 최대 비율. 추정 오차를 따지지 않으므로 실전에서는 절반 이하로 깎아 쓴다.
+              <a class="fnback" data-scroll="fnref-risk-5">↩</a></li>
+            <li id="fn-risk-6"><b>구조 손절(structure stop)</b>: 시나리오가 깨지는 가격, 곧 이 핸드북의 무효화 가격에 두는 손절. ATR 손절은 그 대안으로 변동성 단위의 균일한 거리를 둔다.
+              <a class="fnback" data-scroll="fnref-risk-6">↩</a></li>
+            <li id="fn-risk-7"><b>드로다운(drawdown)</b>: 자본 곡선의 고점에서 저점까지의 낙폭. 50% 손실은 회복에 100% 수익이 필요한 비대칭이 있다.
+              <a class="fnback" data-scroll="fnref-risk-7">↩</a></li>
+            <li id="fn-risk-8"><b>마틴게일(martingale)</b>: 손실 때마다 크기를 늘려 한 번의 승리로 전부 회복하려는 사이징. 연패의 끝에서 파산과 만난다.
+              <a class="fnback" data-scroll="fnref-risk-8">↩</a></li>
+            <li id="fn-risk-9"><b>틸트(tilt)</b>: 손실 뒤 감정이 판단을 밀어내 규칙을 벗어나는 상태. 복수매매(revenge trading)가 대표 형태다.
+              <a class="fnback" data-scroll="fnref-risk-9">↩</a></li>
+          </ol>
+        </div>
+
+        <div class="sources">
+          <div class="src-title">출처</div>
+          <ol>
+            <li id="src-risk-1">Van Tharp, K., <i>Trade Your Way to Financial Freedom</i>, 2nd ed., McGraw-Hill, 2007. R배수·기댓값·포지션 사이징·켈리 비판의 체계.</li>
+            <li id="src-risk-2">Elder, A., <i>Trading for a Living</i>, Wiley, 1993 · 개정판 <i>The New Trading for a Living</i>, 2014. 2%·6% 규칙과 심리·기록의 장치화.</li>
+            <li id="src-risk-3">Aronson, D. R., <i>Evidence-Based Technical Analysis</i>, Wiley, 2006. 기댓값 평가와 검증 위생의 통계적 기준.</li>
+          </ol>
+        </div>

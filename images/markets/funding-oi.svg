@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 320" font-family="IBM Plex Sans KR, sans-serif">
+  <rect width="700" height="320" fill="#f7f1e6"/>
+
+  <text x="40" y="30" fill="#4a453c" font-size="12" font-weight="600">펀딩비와 미결제약정 · funding &amp; open interest</text>
+  <text x="40" y="46" fill="#8a7f70" font-size="10.5">무기한 선물의 닻과, 같은 봉의 성분을 가르는 자</text>
+
+  <!-- 왼쪽: 펀딩 메커니즘 -->
+  <text x="60" y="80" fill="#4a453c" font-size="11" font-weight="600">펀딩비 · 현물에 묶는 닻</text>
+  <!-- 현물선 -->
+  <line x1="60" y1="140" x2="330" y2="140" stroke="#4a453c" stroke-width="1.4"/>
+  <text x="335" y="144" fill="#4a453c" font-size="9.5">현물</text>
+  <!-- 무기한선물 (위로 벗어남) -->
+  <path d="M60 140 L120 138 L180 118 L240 105 L300 98" fill="none" stroke="#8f3d3a" stroke-width="1.8"/>
+  <text x="300" y="90" fill="#8f3d3a" font-size="9.5">무기한 선물</text>
+  <!-- 펀딩 화살표: 선물→현물 방향으로 당기는 힘 -->
+  <path d="M255 108 C270 118 285 128 295 136" fill="none" stroke="#b08948" stroke-width="1.8"/>
+  <path d="M295 136 l-9 -3 M295 136 l-4 8" stroke="#b08948" stroke-width="1.8" fill="none"/>
+  <text x="270" y="160" fill="#b08948" font-size="9.5">펀딩: 롱→숏 지급, 괴리를 당김</text>
+
+  <!-- 오른쪽: OI 해석 -->
+  <text x="400" y="80" fill="#4a453c" font-size="11" font-weight="600">미결제약정 · 같은 상승의 성분</text>
+  <!-- 케이스 A -->
+  <rect x="400" y="100" width="130" height="60" fill="#2c5a4c" opacity="0.12"/>
+  <text x="410" y="118" fill="#2c5a4c" font-size="9.5" font-weight="600">가격↑ + OI↑</text>
+  <text x="410" y="134" fill="#4a453c" font-size="9">새 돈의 유입 — 추세 후보</text>
+  <text x="410" y="148" fill="#8a7f70" font-size="9">new inflow</text>
+  <!-- 케이스 B -->
+  <rect x="545" y="100" width="130" height="60" fill="#8f3d3a" opacity="0.12"/>
+  <text x="555" y="118" fill="#8f3d3a" font-size="9.5" font-weight="600">가격↑ + OI↓</text>
+  <text x="555" y="134" fill="#4a453c" font-size="9">청산 상승 — 숏 커버링</text>
+  <text x="555" y="148" fill="#8a7f70" font-size="9">short covering</text>
+  <!-- 케이스 C -->
+  <rect x="400" y="175" width="130" height="60" fill="#2c5a4c" opacity="0.12"/>
+  <text x="410" y="193" fill="#2c5a4c" font-size="9.5" font-weight="600">가격↓ + OI↑</text>
+  <text x="410" y="209" fill="#4a453c" font-size="9">새 숏의 유입 — 하락 후보</text>
+  <text x="410" y="223" fill="#8a7f70" font-size="9">new shorts</text>
+  <!-- 케이스 D -->
+  <rect x="545" y="175" width="130" height="60" fill="#8f3d3a" opacity="0.12"/>
+  <text x="555" y="193" fill="#8f3d3a" font-size="9.5" font-weight="600">가격↓ + OI↓</text>
+  <text x="555" y="209" fill="#4a453c" font-size="9">롱 청산 — 소진 후보</text>
+  <text x="555" y="223" fill="#8a7f70" font-size="9">long liquidation</text>
+
+  <text x="350" y="308" fill="#8a7f70" font-size="10" text-anchor="middle">봉의 색이 아니라 성분을 읽는다 — read the composition, not just the candle</text>
+</svg>
