@@ -21,7 +21,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --paper: #f3eee4;
@@ -38,11 +38,14 @@
       --sidebar-text: #d9d0c2;
       --chip: #ece4d6;
       --shadow: 0 18px 40px rgba(27, 24, 20, 0.08);
+      --sans: "IBM Plex Sans KR", sans-serif;
+      --serif: "Noto Serif KR", serif;
+      --measure: 44rem;
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; height: 100%; }
     body {
-      font-family: "IBM Plex Sans KR", sans-serif;
+      font-family: var(--sans);
       background: var(--paper);
       color: var(--ink);
       letter-spacing: -0.01em;
@@ -88,7 +91,7 @@
       color: #8d8374;
     }
     .brand h1 {
-      font-family: "Noto Serif KR", serif;
+      font-family: var(--serif);
       font-size: 28px;
       margin: 8px 0 6px;
       color: #f4efe4;
@@ -123,27 +126,47 @@
     .progress-wrap span { font-size: 12px; color: #8d8374; }
     .bar { height: 4px; background: #2b2622; border-radius: 99px; margin-top: 8px; overflow: hidden; }
     .bar i { display: block; height: 100%; width: 0; background: #d7b56a; }
-    main { padding: 42px 56px 80px; max-width: 980px; }
-    .page { display: none; animation: rise 0.35s ease; }
+    main { padding: 42px 56px 80px; max-width: 980px; min-width: 0; }
+    .page {
+      display: none;
+      animation: rise 0.35s ease;
+      font-family: var(--serif);
+      font-size: 17px;
+      line-height: 1.8;
+      max-width: var(--measure);
+      hanging-punctuation: first;
+    }
+    .page .crumb, .page .chapter-toc, .page .card, .page .atlas, .page table,
+    .page .tag, .page .pager, .page .check, .page .lex-toolbar, .page .lex-item,
+    .page .note-list, .page figcaption, .page button, .page input, .page textarea {
+      font-family: var(--sans);
+    }
     .page.show { display: block; }
     @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
     .crumb { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
     h2.page-title {
-      font-family: "Noto Serif KR", serif;
+      font-family: var(--serif);
       font-size: 42px;
       line-height: 1.25;
       margin: 0 0 14px;
+      text-wrap: balance;
+      word-break: keep-all;
     }
-    .lede { font-size: 18px; line-height: 1.7; color: var(--ink-soft); margin: 0 0 28px; }
+    .lede { font-size: 19px; line-height: 1.75; color: var(--ink-soft); margin: 0 0 1.8em; }
     h3 {
-      font-family: "Noto Serif KR", serif;
+      font-family: var(--serif);
       font-size: 24px;
-      margin: 36px 0 12px;
+      margin: 2.6em 0 0.8em;
+      text-wrap: balance;
+      word-break: keep-all;
     }
-    h4 { font-size: 16px; margin: 22px 0 8px; }
+    h4 { font-size: 16px; margin: 1.4em 0 0.5em; }
     p, li { line-height: 1.75; }
-    p { margin: 0 0 14px; }
-    ul, ol { margin: 0 0 16px; padding-left: 1.2em; }
+    .page p, .page li { line-height: 1.8; text-wrap: pretty; }
+    .page a { text-underline-offset: 0.15em; }
+    p { margin: 0 0 1em; }
+    .page li + li { margin-top: 0.4em; }
+    ul, ol { margin: 0 0 1.25em; padding-left: 1.2em; }
     .grid { display: grid; gap: 14px; }
     .grid.two { grid-template-columns: 1fr 1fr; }
     .grid.three { grid-template-columns: repeat(3, 1fr); }
@@ -153,6 +176,7 @@
       border-radius: 16px;
       padding: 18px 18px 16px;
       box-shadow: var(--shadow);
+      font-size: 15px;
     }
     .card h3, .card h4 { margin-top: 0; }
     .card.home-card { cursor: pointer; min-height: 150px; transition: transform 0.15s ease; }
@@ -162,7 +186,7 @@
       width: 100%;
       border-collapse: collapse;
       font-size: 14px;
-      margin: 8px 0 20px;
+      margin: 0.5em 0 1.4em;
       background: var(--paper-2);
     }
     th, td {
@@ -184,17 +208,17 @@
     .tag.bear { color: var(--bear); }
     .note {
       border-left: 3px solid var(--pine);
-      padding: 10px 14px;
+      padding: 12px 16px;
       background: #e7eee8;
-      margin: 16px 0;
-      font-size: 14px;
+      margin: 1.4em 0;
+      font-size: 15px;
     }
     .warn {
       border-left: 3px solid var(--bear);
-      padding: 10px 14px;
+      padding: 12px 16px;
       background: #f4e7e4;
-      margin: 16px 0;
-      font-size: 14px;
+      margin: 1.4em 0;
+      font-size: 15px;
     }
     .atlas {
       display: grid;
@@ -231,7 +255,7 @@
       border-radius: 6px;
     }
     #searchHits a:hover { background: #241f1b; }
-    .lex-toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .lex-toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; font-size: 14px; }
     .lex-toolbar button, .lex-toolbar input {
       font: inherit;
       border: 1px solid var(--rule);
@@ -304,7 +328,7 @@
       border-left: 3px solid var(--gold);
       border-radius: 12px;
       padding: 16px 18px;
-      margin: 0 0 22px;
+      margin: 0 0 1.6em;
       font-size: 15px;
       color: var(--ink-soft);
     }
@@ -314,7 +338,7 @@
       border: 1px solid var(--rule);
       border-radius: 12px;
       padding: 14px 18px;
-      margin: 0 0 26px;
+      margin: 0 0 2em;
       font-size: 14px;
     }
     .chapter-toc .toc-title, .footnotes .fn-title, .sources .src-title {
@@ -329,7 +353,7 @@
     .chapter-toc a { color: var(--pine-deep); text-decoration: none; cursor: pointer; }
     .chapter-toc a:hover { text-decoration: underline; }
     figure.fig {
-      margin: 22px 0;
+      margin: 2em 0;
       background: var(--paper-2);
       border: 1px solid var(--rule);
       border-radius: 14px;
@@ -339,10 +363,10 @@
     figure.fig img { width: 100%; display: block; border-radius: 8px; background: #f7f1e6; }
     figure.fig figcaption { margin-top: 10px; font-size: 13px; color: var(--ink-soft); line-height: 1.6; }
     figure.fig figcaption .src { display: block; font-size: 11px; color: #8a7f70; margin-top: 4px; }
-    sup.fnref, sup.cit { font-size: 0.72em; }
+    sup.fnref, sup.cit { font-size: 0.72em; line-height: 0; }
     sup.fnref a, sup.cit a { color: var(--pine); text-decoration: none; cursor: pointer; }
     .footnotes, .sources {
-      margin: 30px 0 0;
+      margin: 2.6em 0 0;
       padding-top: 14px;
       border-top: 1px solid var(--rule);
       font-size: 13.5px;
@@ -428,6 +452,7 @@
       }
       aside.open { left: 0; }
       main { padding: 64px 20px 60px; }
+      .page { font-size: 16px; }
       .hero, .grid.two, .grid.three { grid-template-columns: 1fr; }
       h2.page-title { font-size: 32px; }
       .menu-btn { display: block; }
@@ -441,6 +466,7 @@
       .page:last-of-type { page-break-after: auto; }
       figure.fig { page-break-inside: avoid; }
       h3 { page-break-after: avoid; }
+      p, li { orphans: 3; widows: 3; }
       a { color: inherit; text-decoration: none; }
     }
   </style>
