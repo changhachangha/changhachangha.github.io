@@ -24,7 +24,7 @@
         <p>가격 구조의 원자는 스윙<sup class="fnref" id="fnref-structure-1"><a data-scroll="fn-structure-1">1</a></sup>이다. 스윙 고점은 양옆이 더 낮은 꼭짓점, 스윙 저점은 양옆이 더 높은 골짜기다. 정의는 간단한데 문제는 크기다: "양옆"을 몇 봉으로 잡느냐, 되돌림을 몇 퍼센트부터 인정하느냐에 따라 같은 차트에서 스윙의 수가 달라진다.</p>
         <p>기계적 정의는 두 계열이 있다. 프랙탈<sup class="fnref" id="fnref-structure-2"><a data-scroll="fn-structure-2">2</a></sup>은 양옆 두 봉보다 고가가 높은 봉을 고점으로 찍는 5봉 규칙이다: 윌리엄스가 이름 붙인 최소 단위 스윙이다<sup class="cit"><a data-scroll="src-structure-1">[1]</a></sup>. 지그재그<sup class="fnref" id="fnref-structure-3"><a data-scroll="fn-structure-3">3</a></sup> 계열은 마지막 피벗에서 정한 비율 이상 되돌려야 새 스윙으로 인정하는 크기 필터다. 프랙탈은 봉 수로 자르고 지그재그는 가격 폭으로 자른다.</p>
         <figure class="fig">
-          <img src="images/ch04/swing-scale.svg" alt="같은 가격 경로를 작은 스케일로 자르면 피벗 11개, 큰 스케일로 자르면 피벗 6개가 나오는 비교" loading="lazy" />
+          <img src="images/structure/swing-scale.svg" alt="같은 가격 경로를 작은 스케일로 자르면 피벗 11개, 큰 스케일로 자르면 피벗 6개가 나오는 비교" loading="lazy" />
           <figcaption>그림 1. 같은 경로, 다른 스윙 수. 왼쪽은 작은 되돌림까지 피벗으로 세어 11개, 오른쪽은 큰 필터로 6개다. 자르는 규칙이 곧 신호의 빈도다.
             <span class="src">출처: 자체 제작</span></figcaption>
         </figure>
@@ -34,7 +34,7 @@
         <h3 id="sec-structure-2">추세의 구조 정의 · HH/HL, LH/LL, 횡보</h3>
         <p>스윙 수열이 정해지면 추세는 정의로 떨어진다. <b>상승 추세</b>는 고점과 저점이 함께 높아지는 상태(HH/HL), <b>하락 추세</b>는 함께 낮아지는 상태(LH/LL), 어느 쪽도 성립하지 않으면 <b>횡보</b>다. 이 기계적 문장의 원전은 다우다: 레아가 정리한 상승 추세는 "연속된 랠리가 이전 고점을 넘고 조정이 이전 저점 위에서 멈추는" 상태다<sup class="cit"><a data-scroll="src-structure-3">[3]</a></sup>. 봉이 아니라 스윙의 수열로 추세를 읽는 이 문법이 이후 모든 구조 읽기의 뼈대다.</p>
         <figure class="fig">
-          <img src="images/ch02/trend-schema.svg" alt="고점과 저점이 함께 높아지는 상승 추세와 함께 낮아지는 하락 추세의 도식" loading="lazy" />
+          <img src="images/assumptions/trend-schema.svg" alt="고점과 저점이 함께 높아지는 상승 추세와 함께 낮아지는 하락 추세의 도식" loading="lazy" />
           <figcaption>그림 2. 추세의 기계적 정의(02장의 도식 재사용). 왼쪽 상승은 HH와 HL의 수열, 오른쪽 하락은 LH와 LL의 수열. 마지막 스윙이 깨지면 정의가 무너진다.
             <span class="src">출처: 자체 제작</span></figcaption>
         </figure>
@@ -45,7 +45,7 @@
         <p>스윙이 깨지는 방향은 두 가지다. BOS<sup class="fnref" id="fnref-structure-4"><a data-scroll="fn-structure-4">4</a></sup>는 추세 방향으로 직전 스윙을 깨는 사건이다: 상승 추세에서 직전 고점 위로의 돌파. 추세의 자기 확인, 지속 신호다. CHoCH<sup class="fnref" id="fnref-structure-5"><a data-scroll="fn-structure-5">5</a></sup>는 반대 방향의 첫 파괴다: 상승 추세에서 마지막 HL 아래로의 이탈. 추세 문장에 처음 등장한 다른 품사, 조기 반전 경고다.</p>
         <p>이 구분의 뿌리는 다우의 마지막 원칙이다: "추세는 명확한 반전 신호가 나타날 때까지 유지된다고 가정한다"<sup class="cit"><a data-scroll="src-structure-3">[3]</a></sup>. BOS는 유지의 근거이고 CHoCH는 그 반전 신호의 구조적 형태다. ICT 계열 언어에서는 같은 사건을 MSS<sup class="fnref" id="fnref-structure-6"><a data-scroll="fn-structure-6">6</a></sup>라고도 부른다<sup class="cit"><a data-scroll="src-structure-4">[4]</a></sup>. 이름은 셋이고 사건은 하나다. 색인에서는 같은 칸에 둔다.</p>
         <figure class="fig">
-          <img src="images/ch04/bos-choch.svg" alt="왼쪽은 상승 추세가 직전 고점을 갱신하는 BOS, 오른쪽은 마지막 상승 저점이 처음 깨지는 CHoCH" loading="lazy" />
+          <img src="images/structure/bos-choch.svg" alt="왼쪽은 상승 추세가 직전 고점을 갱신하는 BOS, 오른쪽은 마지막 상승 저점이 처음 깨지는 CHoCH" loading="lazy" />
           <figcaption>그림 3. 파괴의 두 방향. 왼쪽 BOS는 추세 방향으로 직전 고점을 갱신하는 지속의 파괴, 오른쪽 CHoCH는 상승 수열이 처음 어긋나는 반대의 파괴다.
             <span class="src">출처: 자체 제작</span></figcaption>
         </figure>
@@ -56,7 +56,7 @@
         <p>존에서 반응하는 이유는 기억이다. 세 부류가 같은 자리를 기억한다. 물린 매수자는 본전으로 돌아오면 손실 없이 나오려 판다: 고통의 기억. 놓쳤던 매수자는 처음 놓친 가격대로 돌아오면 다시 산다: 후회의 기억. 그리고 스윙 고저 너머에는 스톱 주문이 쌓인다: 유동성의 기억<sup class="cit"><a data-scroll="src-structure-6">[6]</a></sup>. 셋이 같은 자리를 두 번째 기회로 만든다.</p>
         <p>역할은 교체된다. 깨진 저항은 지지가 되고 깨진 지지는 저항이 된다: 극성(polarity)<sup class="fnref" id="fnref-structure-8"><a data-scroll="fn-structure-8">8</a></sup> 원리다<sup class="cit"><a data-scroll="src-structure-6">[6]</a></sup>. 돌파 매수자의 본전과 일찍 판 매도자의 후회가 같은 존에서 만난다.</p>
         <figure class="fig">
-          <img src="images/ch04/sr-polarity.svg" alt="두 번 거절하던 저항 존이 돌파 후 재방문에서 지지로 작동하는 역할 교체" loading="lazy" />
+          <img src="images/structure/sr-polarity.svg" alt="두 번 거절하던 저항 존이 돌파 후 재방문에서 지지로 작동하는 역할 교체" loading="lazy" />
           <figcaption>그림 4. 폴라리티: 같은 존의 역할 교체. 아래에서 두 번 거절되던 저항 존이 돌파 뒤 재방문에서 지지로 작동한다.
             <span class="src">출처: 자체 제작</span></figcaption>
         </figure>
@@ -70,7 +70,7 @@
         <h3 id="sec-structure-6">프리미엄과 디스카운트 · 구간의 위쪽과 아래쪽</h3>
         <p>스윙 저점에서 고점까지의 구간을 50%로 가른다. 중간선 위쪽 절반이 프리미엄, 아래쪽 절반이 디스카운트<sup class="fnref" id="fnref-structure-10"><a data-scroll="fn-structure-10">10</a></sup>이고, 중간선 자체가 EQ, 균형(equilibrium)이다<sup class="cit"><a data-scroll="src-structure-4">[4]</a></sup>. ICT 어휘이지만 생각 자체는 오래됐다. 되돌림의 절반은 피보나치의 0.5 되돌림과 같은 선이다(<a href="#ratios">비율과 투사</a>).</p>
         <figure class="fig">
-          <img src="images/ch04/premium-discount.svg" alt="스윙 저점에서 고점까지의 구간을 EQ 0.5로 가른 프리미엄과 디스카운트, 되돌림이 디스카운트에서 멈춘 경로" loading="lazy" />
+          <img src="images/structure/premium-discount.svg" alt="스윙 저점에서 고점까지의 구간을 EQ 0.5로 가른 프리미엄과 디스카운트, 되돌림이 디스카운트에서 멈춘 경로" loading="lazy" />
           <figcaption>그림 5. 스윙 구간의 절반 가르기. 고점까지의 위쪽 절반이 프리미엄, 저점 쪽 아래 절반이 디스카운트, 중간의 파선이 EQ(0.5)다.
             <span class="src">출처: 자체 제작</span></figcaption>
         </figure>

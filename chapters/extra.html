@@ -23,7 +23,7 @@
         <p>톰 윌리엄스(Tom Williams)가 2000년 <i>Master the Markets</i>에서 낸 VSA<sup class="fnref" id="fnref-extra-1"><a data-scroll="fn-extra-1">1</a></sup>는 와이코프의 노력 대 결과를 봉 하나로 압축한 읽기다<sup class="cit"><a data-scroll="src-extra-1">[1]</a></sup>. 입력은 세 개다: 스프레드(고저 폭), 거래량, 종가의 봉 내 위치. 넓은 스프레드에 큰 거래량은 노력이 일을 한 것이고 같은 노력에 좁은 스프레드는 저항에 부딪힌 것이다. 와이코프가 레인지 국면에서 읽던 판정을 윌리엄스는 봉 단위 신호의 도감으로 내렸다(<a href="#theories">고전 이론</a>).</p>
         <p>대표 신호는 이름 있는 세 사건이다. <b>No Demand</b><sup class="fnref" id="fnref-extra-2"><a data-scroll="fn-extra-2">2</a></sup>는 상승 봉인데 스프레드가 좁고 거래량이 평균 이하로 닫히는 상태: 전업 매수가 실리지 않은 상승이라 약세 배경에서 경고다. <b>Stopping Volume</b><sup class="fnref" id="fnref-extra-3"><a data-scroll="fn-extra-3">3</a></sup>은 반대 끝이다: 하락 봉에 구간 최고 거래량이 붙는데 종가가 저가 위로 밀려 닫힌다. 쏟아진 매도를 받아낸 주문이 있었다는 뜻이다. <b>Upthrust</b><sup class="fnref" id="fnref-extra-4"><a data-scroll="fn-extra-4">4</a></sup>는 저항 위를 찌르는 봉이 큰 거래량과 함께 하단에서 닫히는 것: 와이코프의 UT/UTAD와 같은 사건이고 분산의 확인이다.</p>
         <figure class="fig">
-          <img src="images/ch15/vsa-bar.svg" alt="No Demand·Stopping Volume·Upthrust 세 VSA 봉의 스프레드, 거래량 막대, 종가 위치를 나란히 비교한 해부도" loading="lazy" />
+          <img src="images/extra/vsa-bar.svg" alt="No Demand·Stopping Volume·Upthrust 세 VSA 봉의 스프레드, 거래량 막대, 종가 위치를 나란히 비교한 해부도" loading="lazy" />
           <figcaption>그림 1. VSA 봉의 해부. 읽는 재료는 셋뿐이다: 스프레드(고저 폭), 거래량, 종가의 봉 내 위치. No Demand는 노력 없는 상승, Stopping Volume은 받아낸 하락, Upthrust는 찔러 올리고 되밀린 분산 사건이다.
             <span class="src">출처: 자체 제작</span></figcaption>
         </figure>
@@ -37,7 +37,7 @@
         <h3 id="sec-extra-3">오더플로 · 델타와 흡수</h3>
         <p>오더플로는 봉을 가격대별 체결로 쪼개 보는 확대경이다: 풋프린트가 그 표시다(<a href="#charts">차트 유형</a>). 봉 안 각 가격 행에 매도 측 체결(bid에 친 주문)과 매수 측 체결(ask에 친 주문)이 나란히 찍히고 그 차이가 델타<sup class="fnref" id="fnref-extra-5"><a data-scroll="fn-extra-5">5</a></sup>다: 어느 쪽이 더 공격적으로 시장가를 던졌는가의 순수급이다. 델타를 시간순으로 누적한 선이 CVD<sup class="fnref" id="fnref-extra-6"><a data-scroll="fn-extra-6">6</a></sup>다.</p>
         <figure class="fig">
-          <img src="images/ch15/orderflow-delta.svg" alt="봉이 가격대별 bid·ask 체결의 사다리로 쪼개지고 행마다 델타가 계산되며 오른쪽에서 가격 신고가에 CVD가 못 미치는 다이버전스를 보이는 도식" loading="lazy" />
+          <img src="images/extra/orderflow-delta.svg" alt="봉이 가격대별 bid·ask 체결의 사다리로 쪼개지고 행마다 델타가 계산되며 오른쪽에서 가격 신고가에 CVD가 못 미치는 다이버전스를 보이는 도식" loading="lazy" />
           <figcaption>그림 2. 풋프린트와 델타. 각 가격 행의 (매수 − 매도) 체결이 Δ이고 시간순 누적이 CVD다. 가격은 신고가인데 CVD의 고점이 낮아지면 공격 매수가 수그는 것이다.
             <span class="src">출처: 자체 제작</span></figcaption>
         </figure>
@@ -48,7 +48,7 @@
         <p>이 책의 모든 장이 서는 바닥이다. 검증이 서려면 규칙이 먼저 고정돼야 한다: 진입·청산·무효화·사이징이 시험 전에 선언되고 같은 차트를 두 사람이 읽어도 같은 답이 나와야 규칙이다<sup class="cit"><a data-scroll="src-extra-4">[4]</a></sup>. 주관 엘리엇 파동이나 주관 오더블록은 이 문턱을 못 넘는다. 라벨이 읽는 사람을 따라 움직이면 '아닌 사례'가 정의되지 않고 승률 스크린샷은 표본이 아니라 선별이다.</p>
         <p>위생은 네 줄이다. 첫째, 룩어헤드<sup class="fnref" id="fnref-extra-8"><a data-scroll="fn-extra-8">8</a></sup> 금지: 신호에 쓰는 모든 값은 그 봉이 닫힌 시점에 존재해야 한다. 둘째, 비용: 스프레드·수수료·슬리피지를 넣기 전의 우위는 아직 발견이 아니다. 셋째, 표본 외: 최적화에 쓴 구간은 평가에서 뺀다. 넷째, 다중비교: 규칙을 수백 개 시험하면 우연이 수익 곡선으로 위장한다(<a href="#assumptions">전제와 한계</a>).</p>
         <figure class="fig">
-          <img src="images/ch15/walkforward.svg" alt="인샘플 구간에서 최적화하고 바로 다음 표본 외 구간에서만 채점한 뒤 창을 앞으로 굴리는 워크포워드 절차와, 이어 붙인 표본 외 성적표" loading="lazy" />
+          <img src="images/extra/walkforward.svg" alt="인샘플 구간에서 최적화하고 바로 다음 표본 외 구간에서만 채점한 뒤 창을 앞으로 굴리는 워크포워드 절차와, 이어 붙인 표본 외 성적표" loading="lazy" />
           <figcaption>그림 3. 워크포워드. 인샘플(IS)에서 파라미터를 고르고 바로 다음 구간(OOS)에서만 채점한 뒤 창을 전진시킨다. 이어 붙인 표본 외 구간들이 유일하게 정직한 성적표다.
             <span class="src">출처: 자체 제작</span></figcaption>
         </figure>

@@ -41,7 +41,7 @@
         <h3 id="sec-indicators-3">모멘텀 칸: RSI · 스토캐스틱</h3>
         <p>RSI<sup class="fnref" id="fnref-indicators-4"><a data-scroll="fn-indicators-4">4</a></sup>는 와일더의 또 다른 1978년 산출물이다<sup class="cit"><a data-scroll="src-indicators-1">[1]</a></sup>. 14기간의 상승분 평균과 하락분 평균의 비(RS)를 0~100으로 정규화한다: RSI = 100 − 100/(1+RS). 평활은 와일더식 재귀<sup class="fnref" id="fnref-indicators-5"><a data-scroll="fn-indicators-5">5</a></sup>라 지수평활보다 느리다. 70 위 과매수·30 아래 과매도는 레인지 국면의 규칙이고 정작 와일더가 무게를 둔 것은 다이버전스<sup class="fnref" id="fnref-indicators-6"><a data-scroll="fn-indicators-6">6</a></sup>와 실패 스윙<sup class="fnref" id="fnref-indicators-7"><a data-scroll="fn-indicators-7">7</a></sup>이다.</p>
         <figure class="fig">
-          <img src="images/ch12/rsi-divergence.svg" alt="위 패널의 가격은 고점을 높이는데 아래 패널의 RSI는 고점을 낮추는 약세 다이버전스" loading="lazy" />
+          <img src="images/indicators/rsi-divergence.svg" alt="위 패널의 가격은 고점을 높이는데 아래 패널의 RSI는 고점을 낮추는 약세 다이버전스" loading="lazy" />
           <figcaption>그림 1. 약세 다이버전스. 가격은 신고가(HH), RSI는 낮은 고점(LH). 모멘텀의 확인 부재다. 경고이지 트리거가 아니다.
             <span class="src">출처: 자체 제작</span></figcaption>
         </figure>
@@ -52,7 +52,7 @@
         <h3 id="sec-indicators-4">변동성 칸: 볼린저 · ATR · 켈트너</h3>
         <p>볼린저 밴드는 20 SMA ± 2표준편차다<sup class="cit"><a data-scroll="src-indicators-3">[3]</a></sup>. 표준편차<sup class="fnref" id="fnref-indicators-9"><a data-scroll="fn-indicators-9">9</a></sup>가 변동성의 측정값이라 밴드폭 자체가 변동성의 지도다. 스퀴즈<sup class="fnref" id="fnref-indicators-10"><a data-scroll="fn-indicators-10">10</a></sup>는 폭이 극단으로 좁아진 상태다. 변동성은 평균으로 회귀하니 팽창이 온다는 주장이고 방향은 밴드가 말하지 않는다. 볼린저의 규칙도 분명하다. 밴드 태그는 신호가 아니고 강한 추세에서 가격은 상단 밴드를 타고 걷는다(walking the band)<sup class="cit"><a data-scroll="src-indicators-3">[3]</a></sup>.</p>
         <figure class="fig">
-          <img src="images/ch12/bollinger-squeeze.svg" alt="볼린저 밴드가 중간 구간에서 극단적으로 좁아졌다가(스퀴즈) 우상향으로 팽창하는 모습" loading="lazy" />
+          <img src="images/indicators/bollinger-squeeze.svg" alt="볼린저 밴드가 중간 구간에서 극단적으로 좁아졌다가(스퀴즈) 우상향으로 팽창하는 모습" loading="lazy" />
           <figcaption>그림 2. 스퀴즈와 팽창. 밴드폭이 극단으로 좁아진 구간(음영)은 변동성 축소의 표지다. 팽창은 오되 방향은 구조가 답한다. 상단 밴드를 타고 걷는 구간에서 상단 터치는 매도 신호가 아니다.
             <span class="src">출처: 자체 제작</span></figcaption>
         </figure>
@@ -63,14 +63,14 @@
         <h3 id="sec-indicators-5">거래량 칸: VWAP · OBV · 볼륨 프로파일</h3>
         <p>VWAP<sup class="fnref" id="fnref-indicators-12"><a data-scroll="fn-indicators-12">12</a></sup>은 거래량 가중 평균가다. Σ(가격×거래량) ÷ Σ거래량을 세션 시작부터 누적한다. 세션마다 리셋되는 장중 공정가이고 기관 체결이 VWAP 대비로 평가되는 관행 덕에 선 근처 회귀는 자기실현 성분이 있다. 앵커드 VWAP은 앵커를 세션이 아니라 사건(갭·실적 발표·스윙 저점)으로 옮긴 변형이다. 선의 뜻이 바뀐다: "그 사건 이후 평균 매수자의 손익분기"다.</p>
         <figure class="fig">
-          <img src="images/ch12/vwap-anchor.svg" alt="세션 시가부터 누적되는 VWAP과 뉴스 갭 시점부터 누적되는 앵커드 VWAP 두 선, 가격이 앵커드 VWAP로 되돌아와 지지받는 모습" loading="lazy" />
+          <img src="images/indicators/vwap-anchor.svg" alt="세션 시가부터 누적되는 VWAP과 뉴스 갭 시점부터 누적되는 앵커드 VWAP 두 선, 가격이 앵커드 VWAP로 되돌아와 지지받는 모습" loading="lazy" />
           <figcaption>그림 3. VWAP과 앵커드 VWAP. 같은 누적 평균이지만 시작점이 다르면 선이 다르다. 실선은 시가부터, 점선은 갭 사건 지점부터 누적한다.
             <span class="src">출처: 자체 제작</span></figcaption>
         </figure>
         <p>OBV<sup class="fnref" id="fnref-indicators-13"><a data-scroll="fn-indicators-13">13</a></sup>은 조지프 그랜빌이 1963년에 낸 누적 지표다<sup class="cit"><a data-scroll="src-indicators-4">[4]</a></sup>. 종가가 전일보다 높으면 그날 거래량을 더하고 낮으면 뺀다. 방향별 거래량의 누적 합이다. 그랜빌의 비유는 증기압이다. 거래량은 가격을 미는 노력이고 OBV가 가격의 신고가를 확인하지 못하면 노력 부족의 다이버전스다.</p>
         <p>볼륨 프로파일은 봉의 시간축을 버리고 가격대별 거래량을 옆으로 쌓은 분포다. POC<sup class="fnref" id="fnref-indicators-14"><a data-scroll="fn-indicators-14">14</a></sup>는 가장 많이 거래된 가격이다. 그 기간의 공정가 후보다. 가치영역은 거래량의 약 70%를 덮는 띠고 경계가 VAH·VAL이다. HVN<sup class="fnref" id="fnref-indicators-15"><a data-scroll="fn-indicators-15">15</a></sup>은 두꺼운 노드다. 수용의 흔적이라 천천히 통과하는 회귀의 자석이고 LVN은 얇은 노드다. 거부의 흔적이라 빠르게 지나간다. 종 모양은 균형의 날(회귀), 얇고 긴 꼬리는 비균형의 날(이니셔티브)이다<sup class="cit"><a data-scroll="src-indicators-6">[6]</a></sup>.</p>
         <figure class="fig">
-          <img src="images/ch12/volume-profile.svg" alt="가격대별 가로 막대로 쌓은 거래량 분포: 가장 긴 행이 POC, 약 70%를 덮는 띠의 경계가 VAH·VAL, 두꺼운 구간이 HVN, 얇은 구간이 LVN" loading="lazy" />
+          <img src="images/indicators/volume-profile.svg" alt="가격대별 가로 막대로 쌓은 거래량 분포: 가장 긴 행이 POC, 약 70%를 덮는 띠의 경계가 VAH·VAL, 두꺼운 구간이 HVN, 얇은 구간이 LVN" loading="lazy" />
           <figcaption>그림 4. 볼륨 프로파일. 가로축은 시간이 아니라 거래량이다. 가장 긴 막대가 POC, 약 70%를 덮는 띠가 가치영역(VAH~VAL)이다. HVN은 수용의 자석, LVN은 빠르게 통과하는 거부 영역이다.
             <span class="src">출처: 자체 제작</span></figcaption>
         </figure>

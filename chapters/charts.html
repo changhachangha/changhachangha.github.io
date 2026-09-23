@@ -44,7 +44,7 @@
         <p>바 차트는 OHLC 네 값을 다 남긴다: 마디의 왼쪽 가지가 시가, 오른쪽 가지가 종가다. 서구의 표준 표기였고 캔들이 퍼진 뒤에도 선물·기관 화면에는 바가 남아 있다<sup class="cit"><a data-scroll="src-charts-2">[2]</a></sup>.</p>
         <p>캔들은 같은 OHLC를 다르게 강조한다. 시가와 종가 사이를 몸통으로 칠하고 고저를 꼬리로 빼서 그 시간에 누가 이겼는지가 한눈에 읽힌다. 스티브 니슨이 1991년 서구에 소개한 뒤 사실상 표준이 됐고<sup class="cit"><a data-scroll="src-charts-1">[1]</a></sup>, 몸통과 꼬리의 해석이 곧 캔들 패턴의 문법이다(<a href="#candles">캔들 대표</a>).</p>
         <figure class="fig">
-          <img src="images/ch06/three-views.svg" alt="같은 가격열을 라인·캔들·렌코 세 가지로 그린 비교: 라인은 종가만, 캔들은 OHLC 전부, 렌코는 고정 폭 벽돌만 남긴다" loading="lazy" />
+          <img src="images/charts/three-views.svg" alt="같은 가격열을 라인·캔들·렌코 세 가지로 그린 비교: 라인은 종가만, 캔들은 OHLC 전부, 렌코는 고정 폭 벽돌만 남긴다" loading="lazy" />
           <figcaption>그림 1. 같은 가격열, 세 가지 필터. 라인은 종가만 남기고, 캔들은 OHLC를 다 남기며, 렌코는 정한 폭 미만의 움직임과 시간을 버린다.
             <span class="src">출처: 자체 제작</span></figcaption>
         </figure>
@@ -56,7 +56,7 @@
         <p>카기는 두께가 있는 선이다. 가격이 직전 고점 위로 올라가면 선이 굵어지고(양), 직전 저점 아래로 내려가면 가늘어진다(음): 어깨와 허리의 돌파가 신호다.</p>
         <p>P&amp;F는 상승을 X 열로, 하락을 O 열로 쌓는다. 필터는 두 겹이다: 한 칸의 가격 크기(박스)와 반대 열로 넘어가는 데 필요한 칸수(전환, 고전은 3점 전환). 빅터 드빌리어스가 1933년에 체계화했고<sup class="cit"><a data-scroll="src-charts-3">[3]</a></sup>, 와이코프는 횡보 폭을 가로로 세는 카운트의 재료로 썼다: 횡보의 칸수 × 박스 × 전환이 목표폭이다. 원인이 클수록 결과가 크다는 법칙의 계산이다(<a href="#theories">고전 이론</a>).</p>
         <figure class="fig">
-          <img src="images/ch06/pnf-count.svg" alt="X와 O 열이 번갈아 쌓이는 P&F 차트에서 횡보 구간을 점선 상자로 묶고 그 폭을 위쪽으로 투사해 목표폭을 잡는 와이코프 카운트" loading="lazy" />
+          <img src="images/charts/pnf-count.svg" alt="X와 O 열이 번갈아 쌓이는 P&F 차트에서 횡보 구간을 점선 상자로 묶고 그 폭을 위쪽으로 투사해 목표폭을 잡는 와이코프 카운트" loading="lazy" />
           <figcaption>그림 2. P&amp;F와 와이코프 카운트. 횡보(원인)의 칸수를 가로로 세어 목표폭(결과)을 투사한다. 시간축이 없으므로 칸이 며칠에 걸쳐 생겼는지는 지워진다.
             <span class="src">출처: 자체 제작</span></figcaption>
         </figure>
@@ -70,7 +70,7 @@
         <h3 id="sec-charts-5">평균과 재계산: 하이킨아시</h3>
         <p>하이킨아시<sup class="fnref" id="fnref-charts-6"><a data-scroll="fn-charts-6">6</a></sup>는 표시를 위해 봉을 다시 계산한다. HA종가는 봉의 OHLC 평균이고, HA시가는 직전 HA봉의 시가·종가 평균이며, HA고가·저가는 실제 고저와 HA시가·종가를 겨뤄 잡는다<sup class="cit"><a data-scroll="src-charts-5">[5]</a></sup>. 평균을 거친 봉이 같은 색으로 연속하니 추세 구간이 매끄럽게 읽히고, 색이 바뀌는 지점이 조기 경고가 된다: 추세 가독을 위한 필터다.</p>
         <figure class="fig">
-          <img src="images/ch06/heikin-ashi.svg" alt="실제 봉 네 개와 그것을 재계산한 하이킨아시 봉 네 개의 나란한 비교: 실제 하락봉이 HA에서는 상승봉으로 바뀌고 재계산 공식이 아래에 적혀 있다" loading="lazy" />
+          <img src="images/charts/heikin-ashi.svg" alt="실제 봉 네 개와 그것을 재계산한 하이킨아시 봉 네 개의 나란한 비교: 실제 하락봉이 HA에서는 상승봉으로 바뀌고 재계산 공식이 아래에 적혀 있다" loading="lazy" />
           <figcaption>그림 3. 하이킨아시 재계산. 왼쪽 실제 봉 네 개가 오른쪽 HA 봉 네 개가 된다. 실제 하락봉이 HA에서는 상승봉으로 그려진다: 표시 가격은 실제 호가가 아니다.
             <span class="src">출처: 자체 제작</span></figcaption>
         </figure>
@@ -81,7 +81,7 @@
         <h3 id="sec-charts-6">분포 차트 · 순서를 버리고 분포를 본다</h3>
         <p>TPO<sup class="fnref" id="fnref-charts-7"><a data-scroll="fn-charts-7">7</a></sup>와 볼륨 프로파일은 봉의 순서를 버리고 가격대별 빈도를 본다. 피터 스타이들마이어의 Market Profile은 30분 블록을 문자로 찍어 가격 눈금에 옆으로 쌓는다: 가로축이 시간이 아니라 빈도다<sup class="cit"><a data-scroll="src-charts-6">[6]</a></sup>. 가장 긴 행이 POC<sup class="fnref" id="fnref-charts-8"><a data-scroll="fn-charts-8">8</a></sup>(최다 체결 가격)이고, 전체 TPO의 약 70%를 덮는 띠가 가치영역<sup class="fnref" id="fnref-charts-9"><a data-scroll="fn-charts-9">9</a></sup>, 첫 두 블록(A·B, 첫 한 시간)의 폭이 이니셜 밸런스<sup class="fnref" id="fnref-charts-10"><a data-scroll="fn-charts-10">10</a></sup>다: 당일 확장의 기준선이다. 읽는 문법은 경매시장이다: 가격이 가치영역을 받아들이는지(회귀), 거부하는지(이탈)를 본다.</p>
         <figure class="fig">
-          <img src="images/ch06/tpo-profile.svg" alt="가격대별로 A부터 F까지의 문자가 쌓여 종 모양 분포를 이루는 TPO 프로파일: 가장 긴 행이 POC이고 약 70%를 덮는 띠가 가치영역, 첫 두 블록이 이니셜 밸런스" loading="lazy" />
+          <img src="images/charts/tpo-profile.svg" alt="가격대별로 A부터 F까지의 문자가 쌓여 종 모양 분포를 이루는 TPO 프로파일: 가장 긴 행이 POC이고 약 70%를 덮는 띠가 가치영역, 첫 두 블록이 이니셜 밸런스" loading="lazy" />
           <figcaption>그림 4. TPO 분포. 30분 블록마다 문자 하나를 거래된 가격 행에 찍어 옆으로 쌓는다. 가장 긴 행이 POC, 약 70%를 덮는 띠가 가치영역, 첫 한 시간(A·B)의 폭이 이니셜 밸런스다.
             <span class="src">출처: 자체 제작</span></figcaption>
         </figure>

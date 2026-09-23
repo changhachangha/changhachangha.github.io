@@ -49,7 +49,7 @@
         <p>유동성 스윕<sup class="fnref" id="fnref-smc-3"><a data-scroll="fn-smc-3">3</a></sup>은 군집 자리를 찔러 보고 즉시 복귀하는 사건이다. 레인지 하단 이탈 후 회수는 와이코프의 스프링, 상단 이탈 후 실패는 업스러스트와 같은 사건이고<sup class="cit"><a data-scroll="src-smc-2">[2]</a></sup>, 고전 도감에서는 가짜 돌파(false breakout)로 불렸다<sup class="cit"><a data-scroll="src-smc-5">[5]</a></sup>. 이름은 셋이고 봉은 하나다.</p>
         <p>메커니즘은 단순하다. 스톱이 체결되며 시장가 물량을 공급하고 그 물량을 받아낸 반대 주문이 더 크면 가격은 되밀린다. 스윕의 핵심은 이탈이 아니라 복귀 속도다. 이탈 가격대에 머무르면 스윕이 아니라 진행 중인 돌파다.</p>
         <figure class="fig">
-          <img src="images/ch05/liquidity-sweep.svg" alt="레인지 하단의 동일 저점 아래로 스톱 군집을 찔렀다가 즉시 회수해 상승하는 유동성 스윕" loading="lazy" />
+          <img src="images/smc/liquidity-sweep.svg" alt="레인지 하단의 동일 저점 아래로 스톱 군집을 찔렀다가 즉시 회수해 상승하는 유동성 스윕" loading="lazy" />
           <figcaption>그림 1. 유동성 스윕의 구조. 동일 저점 아래에 쌓인 매도 스톱을 찌른 뒤 레인지 안으로 즉시 복귀한다. 와이코프의 스프링, 가짜 돌파와 같은 사건이다.
             <span class="src">출처: 자체 제작</span></figcaption>
         </figure>
@@ -60,13 +60,13 @@
         <p>변위<sup class="fnref" id="fnref-smc-4"><a data-scroll="fn-smc-4">4</a></sup>는 SMC의 전제 조건이다. 몸집 큰 봉이 같은 방향으로 연속해서 나는 강한 이동(고전 표현으로는 탄력 있는 돌파)이다. 변위가 있어야 그 직전 구간과 그 안의 빈틈이 의미를 얻는다.</p>
         <p>오더블록<sup class="fnref" id="fnref-smc-5"><a data-scroll="fn-smc-5">5</a></sup>은 강한 변위 직전의 마지막 반대색 구간이다. 상승 변위 앞의 마지막 하락봉이 매수 오더블록이다. 서사는 "기관이 주문을 남긴 자리"지만 차트에서 보이는 실물은 변위 전의 마지막 반대 봉이고 기능은 공급·수요 존과 같다: 가격이 되돌아왔을 때 반응이 나오는지 보는 존이다<sup class="cit"><a data-scroll="src-smc-2">[2]</a></sup>.</p>
         <figure class="fig">
-          <img src="images/ch05/order-block.svg" alt="하락 봉들 끝의 마지막 하락봉을 오더블록 존으로 표시하고 변위 상승 뒤 존을 재방문하는 흐름" loading="lazy" />
+          <img src="images/smc/order-block.svg" alt="하락 봉들 끝의 마지막 하락봉을 오더블록 존으로 표시하고 변위 상승 뒤 존을 재방문하는 흐름" loading="lazy" />
           <figcaption>그림 2. 오더블록. 강한 상승 변위 직전의 마지막 하락봉 범위가 존이 된다. 가격이 존으로 되돌아오는 재방문에서 반응을 본다.
             <span class="src">출처: 자체 제작</span></figcaption>
         </figure>
         <p>FVG<sup class="fnref" id="fnref-smc-6"><a data-scroll="fn-smc-6">6</a></sup>는 세 봉에서 첫째 봉의 고가와 셋째 봉의 저가(상승 변위 기준)가 겹치지 않아 생기는 빈 구간이다. 체결이 건너뛴 자리라 불균형이라 부르고 고전 어휘로는 갭이다<sup class="cit"><a data-scroll="src-smc-5">[5]</a></sup>.</p>
         <figure class="fig">
-          <img src="images/ch05/fvg.svg" alt="세 봉에서 첫째 봉 고가와 셋째 봉 저가가 겹치지 않아 생기는 FVG 갭 구간" loading="lazy" />
+          <img src="images/smc/fvg.svg" alt="세 봉에서 첫째 봉 고가와 셋째 봉 저가가 겹치지 않아 생기는 FVG 갭 구간" loading="lazy" />
           <figcaption>그림 3. FVG(공정가 갭). 둘째 변위 봉이 커서 첫째 봉의 고가와 셋째 봉의 저가 사이에 체결이 없는 구간이 남는다. 고전의 갭과 같은 대상이다.
             <span class="src">출처: 자체 제작</span></figcaption>
         </figure>
@@ -78,7 +78,7 @@
         <p>프리미엄·디스카운트<sup class="fnref" id="fnref-smc-7"><a data-scroll="fn-smc-7">7</a></sup>는 위치 어휘다. 스윙 구간의 50% 위가 프리미엄, 아래가 디스카운트고 중간선은 피보 0.5와 같은 생각이다. 매수는 디스카운트에서, 매도는 프리미엄에서 찾는다는 규칙은 "비싼 데서 사지 말라"라는 격언의 도표화다.</p>
         <p>인듀스먼트<sup class="fnref" id="fnref-smc-8"><a data-scroll="fn-smc-8">8</a></sup>는 본존 앞에 놓인 작은 유동성이다. 목표 구간 직전의 얕은 스윙이 먼저 먹히는 미끼라는 읽기다. OTE<sup class="fnref" id="fnref-smc-9"><a data-scroll="fn-smc-9">9</a></sup>는 0.62~0.79 되돌림, 피보나치 황금 되돌림의 ICT 이름이다. 디스카운트 안쪽의 깊은 되돌림으로 진입 후보를 좁히는 장치다. 킬존<sup class="fnref" id="fnref-smc-10"><a data-scroll="fn-smc-10">10</a></sup>은 런던·뉴욕 세션 겹침처럼 유동성이 켜지는 시간대의 이름이다.</p>
         <figure class="fig">
-          <img src="images/ch05/premium-discount.svg" alt="스윙 구간을 프리미엄과 디스카운트로 나누고 0.62~0.79 되돌림에 OTE 밴드를 표시한 도식" loading="lazy" />
+          <img src="images/smc/premium-discount.svg" alt="스윙 구간을 프리미엄과 디스카운트로 나누고 0.62~0.79 되돌림에 OTE 밴드를 표시한 도식" loading="lazy" />
           <figcaption>그림 4. 프리미엄/디스카운트 배열. 스윙 중간값 위는 프리미엄(매도 관점), 아래는 디스카운트(매수 관점). OTE 밴드는 0.62~0.79 되돌림 구간이다.
             <span class="src">출처: 자체 제작</span></figcaption>
         </figure>
