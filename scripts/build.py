@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """가격의 문법 — index.html 빌드/검증 스크립트.
 
-chapters/chNN.html 이 각 페이지 본문의 원본이다.
+chapters/{페이지id}.html 이 각 페이지 본문의 원본이다.
 index.html 은 쉘(head/CSS/nav/script)을 소유하고, 마커 구역만 재생성한다.
 
     <!-- PAGE:{id} --> ... <!-- /PAGE:{id} -->   →  <section> + 파셜 + .pager
@@ -47,12 +47,12 @@ def title_map(html):
     return dict(re.findall(r'(\w+):\s*"([^"]*)"', m.group(1)))
 
 
-def chapter_file(i):
-    return CH_DIR / f"ch{i:02d}.html"
+def chapter_file(pid):
+    return CH_DIR / f"{pid}.html"
 
 
-def load_partial(i):
-    f = chapter_file(i)
+def load_partial(pid):
+    f = chapter_file(pid)
     return f.read_text(encoding="utf-8") if f.exists() else None
 
 
@@ -95,7 +95,7 @@ def build(src):
     lex = []
     seen = set()
     for i, pid in enumerate(ids):
-        inner = load_partial(i)
+        inner = load_partial(pid)
         if inner is None:
             continue
         for e in lex_entries(inner):
@@ -148,7 +148,7 @@ def init():
             print(f"섹션을 찾지 못함: {pid}")
             continue
         inner = re.sub(r"\n?\s*<div class=\"pager\">.*?</div>\s*$", "", m.group(1), flags=re.S)
-        chapter_file(i).write_text(
+        chapter_file(pid).write_text(
             f"<!-- CHAPTER {i:02d} · {pid} -->\n" + inner.rstrip() + "\n",
             encoding="utf-8",
         )
@@ -172,7 +172,7 @@ def init():
         by_page.setdefault(e["p"], []).append(e)
     for i, pid in enumerate(ids):
         ents = by_page.get(pid)
-        f = chapter_file(i)
+        f = chapter_file(pid)
         if not f.exists():
             continue
         txt = f.read_text(encoding="utf-8")
@@ -195,7 +195,7 @@ def init():
         + html[lm.end() :]
     )
     INDEX.write_text(html, encoding="utf-8")
-    print(f"파셜 {sum(1 for i in range(len(ids)) if chapter_file(i).exists())}개 생성, "
+    print(f"파셜 {sum(1 for pid in ids if chapter_file(pid).exists())}개 생성, "
           f"색인 {sum(len(v) for v in by_page.values())}개 이주 완료")
 
 
@@ -236,9 +236,9 @@ def check(filter_ids=None):
         if not m:
             continue
         sec = m.group(1)
-        inner = load_partial(i)
+        inner = load_partial(pid)
         if inner is None:
-            errors.append(f"{pid}: chapters/ch{i:02d}.html 없음")
+            errors.append(f"{pid}: chapters/{pid}.html 없음")
             continue
         fl = flags(inner)
 
@@ -285,7 +285,7 @@ def check(filter_ids=None):
     # LEX 수집 검증
     lex_terms = set()
     for i, pid in enumerate(ids):
-        inner = load_partial(i)
+        inner = load_partial(pid)
         if inner:
             for e in lex_entries(inner):
                 if e["t"] in lex_terms:
@@ -312,11 +312,11 @@ def stats():
     ids = page_ids(built)
     for i, pid in enumerate(ids):
         m = re.search(SEC_RE % pid, built, re.S)
-        inner = load_partial(i) or ""
+        inner = load_partial(pid) or ""
         fl = flags(inner)
         n = text_len(m.group(1)) if m else 0
         tag = " [구조 유지]" if "STRUCTURE-ONLY" in fl else ""
-        print(f"ch{i:02d} {pid:<12} {n:>6}자{tag}")
+        print(f"{i:02d} {pid:<12} {n:>6}자{tag}")
 
 
 if __name__ == "__main__":
