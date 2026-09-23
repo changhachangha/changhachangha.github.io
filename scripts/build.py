@@ -12,7 +12,6 @@ index.html 은 쉘(head/CSS/nav/script)을 소유하고, 마커 구역만 재생
     python3 scripts/build.py --check      재생성 결과를 메모리에서 검증 (파일 쓰기 없음)
     python3 scripts/build.py --check smc  특정 챕터만 내용 검증 (병렬 작업 중 사용)
     python3 scripts/build.py --stats      챕터별 본문 글자수
-    python3 scripts/build.py --init       일회성: index.html → 파셜 분리 + 마커 삽입
 """
 import json
 import re
@@ -133,70 +132,6 @@ def text_len(sec_html):
     txt = re.sub(r"<!--.*?-->", "", sec_html, flags=re.S)
     txt = re.sub(r"<[^>]+>", "", txt)
     return len(re.sub(r"\s+", " ", txt).strip())
-
-
-def init():
-    """현재 index.html의 section을 chapters/ 파셜로 분리하고 마커를 삽입한다."""
-    html = read_index()
-    ids = page_ids(html)
-    CH_DIR.mkdir(exist_ok=True)
-
-    # 1) section 추출 → 파셜, index.html 에는 마커만 남김
-    for i, pid in enumerate(ids):
-        m = re.search(SEC_RE % pid, html, re.S)
-        if not m:
-            print(f"섹션을 찾지 못함: {pid}")
-            continue
-        inner = re.sub(r"\n?\s*<div class=\"pager\">.*?</div>\s*$", "", m.group(1), flags=re.S)
-        chapter_file(pid).write_text(
-            f"<!-- CHAPTER {i:02d} · {pid} -->\n" + inner.rstrip() + "\n",
-            encoding="utf-8",
-        )
-        html = (
-            html[: m.start()]
-            + f"<!-- PAGE:{pid} -->\n      <!-- /PAGE:{pid} -->"
-            + html[m.end() :]
-        )
-
-    # 2) 기존 lexicon 항목을 소속 챕터(p 필드)의 LEX 블록으로 이주
-    lm = re.search(r"const lexicon = \[(.*?)\];", html, re.S)
-    entry_re = re.compile(
-        r'\{\s*t:\s*"((?:[^"\\]|\\.)*)",\s*k:\s*"((?:[^"\\]|\\.)*)",\s*'
-        r'p:\s*"((?:[^"\\]|\\.)*)",\s*aka:\s*"((?:[^"\\]|\\.)*)",\s*'
-        r'd:\s*"((?:[^"\\]|\\.)*)"\s*\}'
-    )
-    by_page = {}
-    for em in entry_re.finditer(lm.group(1)):
-        e = {"t": em.group(1), "k": em.group(2), "p": em.group(3),
-             "aka": em.group(4), "d": em.group(5)}
-        by_page.setdefault(e["p"], []).append(e)
-    for i, pid in enumerate(ids):
-        ents = by_page.get(pid)
-        f = chapter_file(pid)
-        if not f.exists():
-            continue
-        txt = f.read_text(encoding="utf-8")
-        if pid in ("lexicon", "notes"):
-            txt = "<!-- STRUCTURE-ONLY -->\n" + txt
-        if pid == "home":
-            txt = "<!-- NO-SOURCES -->\n<!-- NO-FIG -->\n" + txt
-        if ents:
-            txt = txt.replace(
-                "\n", "\n<!-- LEX: " + json.dumps(ents, ensure_ascii=False) + " -->\n", 1
-            )
-        f.write_text(txt, encoding="utf-8")
-
-    # 3) lexicon 문을 마커로 감쌈
-    html = (
-        html[: lm.start()]
-        + "// LEXICON:BEGIN\n"
-        + html[lm.start() : lm.end()]
-        + "\n    // LEXICON:END"
-        + html[lm.end() :]
-    )
-    INDEX.write_text(html, encoding="utf-8")
-    print(f"파셜 {sum(1 for pid in ids if chapter_file(pid).exists())}개 생성, "
-          f"색인 {sum(len(v) for v in by_page.values())}개 이주 완료")
 
 
 def check(filter_ids=None):
@@ -321,9 +256,7 @@ def stats():
 
 if __name__ == "__main__":
     args = sys.argv[1:]
-    if "--init" in args:
-        init()
-    elif "--stats" in args:
+    if "--stats" in args:
         stats()
     elif "--check" in args:
         filt = [a for a in args if not a.startswith("--")] or None

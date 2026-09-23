@@ -113,20 +113,20 @@
 | C4 | 인쇄 CSS: 사이드바·메모·페이저 숨김, `.page` 전부 표시 | S | index.html | 인쇄 미리보기에서 전 챕터 순서대로 출력 |
 | C5 | `render()`의 readKey 파싱 try/catch + `current()` 페이지/섹션 분리 파싱(B1·B2 수정) | S | index.html | 깨진 localStorage에서도 네비게이션 생존 |
 
-### Wave 3 — 백로그 (보고서에만, 이번 세션 제외)
+### Wave 3 — 백로그
 
 | # | 항목 | Effort | 메모 |
 |---|---|---|---|
-| D1 | GitHub Action CI — push 시 `build.py --check` | S | .github/workflows/check.yml |
-| D2 | 스크롤스파이 — 읽는 섹션을 chapter-toc에 하이라이트 | S | IntersectionObserver |
-| D3 | 용어 각주 호버 미리보기 | S-M | fnref에 팝오버 |
-| D4 | 노트/메모 export(JSON/MD 다운로드) | S | localStorage 한계 완화 |
-| D5 | 읽기 진행률(스크롤 %)+이어 읽기 칩 | S-M | readKey 확장 |
-| D6 | a11y 패스 — aria-current/expanded, 스킵 링크, focus-visible | S | |
-| D7 | `content-visibility: auto`로 대형 DOM 렌더 비용 절감 | S | index.html ~480KB 예상 |
+| D1 | ~~GitHub Action CI — push 시 `build.py --check`~~ **완료** | S | .github/workflows/check.yml |
+| D2 | ~~스크롤스파이 — 읽는 섹션을 chapter-toc에 하이라이트~~ **완료** | S | IntersectionObserver + 스크롤 리스너, `a.here` 표시 |
+| D3 | ~~용어 각주 호버 미리보기~~ **완료** | S-M | `#fnpop` 팝오버. fnref·cit 모두, 스크롤 시 앵커 추적·화면 이탈 시 숨김 |
+| D4 | ~~노트/메모 export(JSON/MD 다운로드)~~ **완료** | S | 내 메모 페이지에 내보내기 카드 추가 |
+| D5 | ~~읽기 진행률(스크롤 %)+이어 읽기 칩~~ **완료** | S-M | `chart-grammar-pos` 별도 키(readKey 무변경, 스펙과 차이 — 하위호환 우선) |
+| D6 | ~~a11y 패스 — aria-current/expanded, 스킵 링크, focus-visible~~ **완료** | S | 스킵은 버튼(href 링크는 해시 라우터·체커와 충돌) |
+| D7 | ~~`content-visibility: auto`로 대형 DOM 렌더 비용 절감~~ **완료** | S | figure.fig·.card·table에 적용, 인쇄 시 강제 해제 |
 | D8 | 멀티페이지/SSG 전환 평가(Astro·Eleventy) — 챕터별 URL 인덱싱 | L | 구조 변경 커서 보류 판단 |
 | D9 | 다크모드 | M | paper 톤이 정체성이라 우선순위 낮음 |
-| D10 | `init()` 폐기 또는 문서화 | S | build.py |
+| D10 | ~~`init()` 폐기 또는 문서화~~ **완료** | S | build.py |
 
 ### 제외 판단
 
@@ -151,4 +151,7 @@
 - **Wave 2 완료**: C1 본문 전문 검색(h3 단위 런타임 인덱스, 스니펫+`#page/sec` 딥링크), C2 섹션 딥링크(`#page/sec-id` 파싱·렌더 후 scrollIntoView·data-scroll 클릭 시 pushState), C3 SEO 번들(description·canonical·OG·twitter·theme-color·favicon.svg·robots.txt·sitemap.xml·404.html·JSON-LD Book), C4 인쇄 CSS(사이드바·메모 숨김, 전 페이지 출력 — A4 PDF 생성 확인), C5 localStorage 파싱/쓰기 전면 try/catch(`loadRead`·`saveKey` 도입).
 - **검증**: `build.py --check` errors 0 / warnings 0, 전 챕터 길이 범위 내. Playwright 실브라우저 확인 — `#risk/sec-risk-3` 직접 진입, 검색 딥링크 이동, 손상된 localStorage에서 렌더 생존, JS 오류 0.
 - **GitNexus**: h5plain 인덱스 루트가 `~`이고 HTML 내 `<script>`는 심볼 추출 대상이 아니라 `impact`/`detect_changes` 미적용(이전 세션과 동일 사유).
-- **남은 것**: Wave 3 백로그 전체(CI, 스크롤스파이, 팝오버, a11y 등), `routine`이 목표 하단(4,856자) 근처라 향후 사례 추가 여지.
+- **Wave 3 완료**: D1 CI(check.yml, push/PR에서 `build.py --check`), D2 스크롤스파이(IO+스크롤, `a.here`), D3 각주·출처 호버 팝오버(스크롤 추적, cit 포함), D4 메모 Markdown/JSON 내보내기, D5 읽기 위치·이어 읽기 칩(별도 `chart-grammar-pos` 키 — readKey 무변경으로 하위호환), D6 a11y(aria-current/expanded, 스킵 버튼, focus-visible, 입력 aria-label), D7 content-visibility(figure/card/table, 인쇄 해제), D10 `init()` 제거.
+- **부가 수정**: 모바일(<980px) 사이드바가 shrink-to-fit 456px로 화면 밖으로 완전히 빠지지 않아 좌측 클릭을 가로채던 기존 결함 — `width:280px` 명시로 수정.
+- **검증**: `--check` 0/0. Playwright — 스파이 `.here`, 칩 표시·href, 팝오버 표시·이탈 숨김, aria 토글, MD/JSON 다운로드 내용, 섹션 딥링크 top≈0, 모바일 사이드바 완전 이탈, A4 PDF 정상, JS 오류 0.
+- **남은 것**: D8(SSG 전환 — 구조 변경으로 보류), D9(다크모드 — 정체성 우선), `routine`이 목표 하단(4,856자) 근처라 향후 사례 추가 여지.

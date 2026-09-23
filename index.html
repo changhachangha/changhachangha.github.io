@@ -364,6 +364,58 @@
       padding: 8px 12px;
       border-radius: 8px;
     }
+    .skip {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 9;
+      background: var(--pine-deep);
+      color: #f3eee4;
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 0 0 8px 0;
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .skip:focus { left: 0; }
+    a:focus-visible, button:focus-visible, input:focus-visible,
+    textarea:focus-visible, [data-scroll]:focus-visible, [tabindex]:focus-visible {
+      outline: 2px solid var(--pine);
+      outline-offset: 2px;
+    }
+    .chapter-toc a.here { font-weight: 600; color: var(--pine-deep); }
+    .chapter-toc a.here::before { content: "▸ "; color: var(--gold); }
+    #fnpop {
+      position: fixed;
+      z-index: 8;
+      display: none;
+      max-width: 340px;
+      background: var(--paper-2);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+    }
+    #fnpop.show { display: block; }
+    #fnpop a { color: var(--pine-deep); }
+    #resumeChip {
+      display: none;
+      margin-top: 10px;
+      font-size: 12px;
+      color: #d7b56a;
+      text-decoration: none;
+      border: 1px solid #3a342d;
+      border-radius: 8px;
+      padding: 6px 9px;
+    }
+    #resumeChip.show { display: block; }
+    #resumeChip:hover { background: #241f1b; }
+    figure.fig { content-visibility: auto; contain-intrinsic-size: auto 420px; }
+    .card, table { content-visibility: auto; contain-intrinsic-size: auto 260px; }
     @media (max-width: 980px) {
       #app { grid-template-columns: 1fr; }
       aside {
@@ -371,6 +423,7 @@
         left: -300px;
         top: 0;
         z-index: 4;
+        width: 280px;
         transition: left 0.2s ease;
       }
       aside.open { left: 0; }
@@ -380,7 +433,8 @@
       .menu-btn { display: block; }
     }
     @media print {
-      body::before, aside, .menu-btn, #memoDock { display: none !important; }
+      body::before, aside, .menu-btn, #memoDock, #fnpop, .skip { display: none !important; }
+      * { content-visibility: visible !important; }
       #app { display: block; }
       main { padding: 0; }
       .page { display: block !important; animation: none; page-break-after: always; }
@@ -392,16 +446,17 @@
   </style>
 </head>
 <body>
-  <button class="menu-btn" id="menuBtn">목차</button>
+  <button class="skip" id="skipLink" type="button">본문으로 건너뛰기</button>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sidebar">목차</button>
   <div id="app">
-    <aside id="sidebar">
+    <aside id="sidebar" aria-label="챕터 탐색">
       <div class="brand">
         <div class="kicker">Knowledge Archive</div>
         <h1>가격의 문법</h1>
         <p>차트 기술적 분석 지식 창고. 용어를 찾아 두고, 같은 사건의 다른 이름을 쌓는다.</p>
       </div>
       <div class="search">
-        <input id="q" type="search" placeholder="용어 검색 (스프링, FVG, ADX...)" autocomplete="off" />
+        <input id="q" type="search" placeholder="용어 검색 (스프링, FVG, ADX...)" autocomplete="off" aria-label="용어·본문 검색" />
       </div>
       <div id="searchHits"></div>
       <div class="nav-group">시작</div>
@@ -450,10 +505,11 @@
       <div class="progress-wrap">
         <span id="progressLabel">열람 0 / 19</span>
         <div class="bar"><i id="progressBar"></i></div>
+        <a id="resumeChip" href="#home">이어 읽기</a>
       </div>
     </aside>
 
-    <main>
+    <main id="main" tabindex="-1">
       <!-- PAGE:home -->
       <section class="page" id="page-home">
 <!-- NO-SOURCES -->
@@ -3072,7 +3128,7 @@
         <h2 class="page-title">용어 색인</h2>
         <p class="lede">같은 사건을 다른 학파가 어떻게 부르는지 모아 둔 사전이다. 본문으로 건너뛸 수 있다.</p>
         <div class="lex-toolbar">
-          <input id="lexFilter" type="search" placeholder="색인 필터" />
+          <input id="lexFilter" type="search" placeholder="색인 필터" aria-label="색인 필터" />
           <button type="button" data-lex="">전체</button>
           <button type="button" data-lex="이론">이론</button>
           <button type="button" data-lex="구조">구조</button>
@@ -3096,10 +3152,18 @@
         <div class="card">
           <h4>새 메모</h4>
           <p style="font-size:13px;color:#8a7f70">항목에 묶지 않은 독립 기록.</p>
-          <input id="noteTitle" placeholder="제목" style="width:100%;margin-bottom:8px;padding:8px 10px;border:1px solid var(--rule);border-radius:8px;font:inherit;background:#fffdf8" />
-          <textarea id="noteBody" placeholder="본문"></textarea>
+          <input id="noteTitle" placeholder="제목" aria-label="메모 제목" style="width:100%;margin-bottom:8px;padding:8px 10px;border:1px solid var(--rule);border-radius:8px;font:inherit;background:#fffdf8" />
+          <textarea id="noteBody" placeholder="본문" aria-label="메모 본문"></textarea>
           <div style="margin-top:10px">
             <button type="button" id="noteAdd" style="font:inherit;background:var(--pine);color:#f3eee4;border:0;border-radius:8px;padding:8px 14px;cursor:pointer">저장</button>
+          </div>
+        </div>
+        <div class="card" style="margin-top:10px">
+          <h4>내보내기</h4>
+          <p style="font-size:13px;color:#8a7f70">이 브라우저에 쌓인 관찰과 독립 메모를 파일로 내린다. 다른 브라우저로 옮기거나 백업할 때 쓴다.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" id="noteExportMd" style="font:inherit;background:var(--paper-2);color:var(--pine-deep);border:1px solid var(--rule);border-radius:8px;padding:8px 14px;cursor:pointer">Markdown</button>
+            <button type="button" id="noteExportJson" style="font:inherit;background:var(--paper-2);color:var(--pine-deep);border:1px solid var(--rule);border-radius:8px;padding:8px 14px;cursor:pointer">JSON</button>
           </div>
         </div>
         <div id="noteList" class="note-list" style="margin-top:18px"></div>
@@ -3109,7 +3173,7 @@
       <div class="card memo" id="memoDock" style="display:none">
         <h4>이 항목에 남기기</h4>
         <p style="font-size:13px;color:var(--ink-soft)">정의는 본문에 두고, 여기는 나중에 덧붙일 관찰용.</p>
-        <textarea id="memoField" placeholder="이 챕터에 대한 메모"></textarea>
+        <textarea id="memoField" placeholder="이 챕터에 대한 메모" aria-label="이 챕터에 대한 메모"></textarea>
       </div>
     </main>
   </div>
@@ -3131,6 +3195,7 @@
     const readKey = "chart-grammar-read";
     const memoKey = "chart-grammar-memos";
     const noteKey = "chart-grammar-notes";
+    const posKey = "chart-grammar-pos";
 
     function go(id) {
       location.hash = id;
@@ -3148,13 +3213,21 @@
     function loadNotes() {
       try { return JSON.parse(localStorage.getItem(noteKey) || "[]"); } catch (e) { return []; }
     }
+    function loadPos() {
+      try { return JSON.parse(localStorage.getItem(posKey) || "null"); } catch (e) { return null; }
+    }
     function saveKey(k, v) {
       try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
     }
     function render() {
       const { id, sec } = current();
       document.querySelectorAll(".page").forEach(p => p.classList.toggle("show", p.id === "page-" + id));
-      document.querySelectorAll("nav a").forEach(a => a.classList.toggle("active", a.dataset.page === id));
+      document.querySelectorAll("nav a").forEach(a => {
+        const on = a.dataset.page === id;
+        a.classList.toggle("active", on);
+        if (on) a.setAttribute("aria-current", "page");
+        else a.removeAttribute("aria-current");
+      });
       const read = new Set(loadRead());
       if (chapterPages.includes(id)) read.add(id);
       saveKey(readKey, [...read]);
@@ -3170,8 +3243,15 @@
       }
       if (id === "notes") renderNotes();
       const target = sec && document.getElementById(sec);
-      if (target) target.scrollIntoView();
-      else window.scrollTo(0, 0);
+      if (target) {
+        target.scrollIntoView();
+        [80, 250, 600].forEach(ms => setTimeout(() => {
+          const t = document.getElementById(sec);
+          if (t && current().sec === sec) t.scrollIntoView();
+        }, ms));
+      } else window.scrollTo(0, 0);
+      setupSpy();
+      drawResume();
     }
     window.addEventListener("hashchange", render);
     window.addEventListener("popstate", render);
@@ -3181,11 +3261,20 @@
       const el = document.getElementById(t.dataset.scroll);
       if (!el) return;
       e.preventDefault();
+      hidePop();
       el.scrollIntoView({ behavior: "smooth", block: "start" });
       const next = "#" + current().id + "/" + t.dataset.scroll;
       if (location.hash !== next) history.pushState(null, "", next);
     });
-    document.getElementById("menuBtn").onclick = () => document.getElementById("sidebar").classList.toggle("open");
+    document.getElementById("skipLink").addEventListener("click", e => {
+      e.preventDefault();
+      document.getElementById("main").focus();
+    });
+    document.getElementById("menuBtn").onclick = () => {
+      const sb = document.getElementById("sidebar");
+      sb.classList.toggle("open");
+      document.getElementById("menuBtn").setAttribute("aria-expanded", sb.classList.contains("open") ? "true" : "false");
+    };
     document.getElementById("memoField").addEventListener("input", () => {
       const memos = loadMemos();
       memos[current().id] = document.getElementById("memoField").value;
@@ -3453,6 +3542,136 @@
         };
       });
     }
+
+    // 스크롤스파이: 읽는 섹션을 챕터 목차에 표시
+    let spyObs, spyHeads = [], spyLinks = {};
+    function setupSpy() {
+      if (spyObs) spyObs.disconnect();
+      const page = document.querySelector(".page.show");
+      spyHeads = page ? [...page.querySelectorAll("h3[id]")] : [];
+      spyLinks = {};
+      if (page) page.querySelectorAll(".chapter-toc a[data-scroll]").forEach(a => { spyLinks[a.dataset.scroll] = a; });
+      if ("IntersectionObserver" in window) {
+        spyObs = new IntersectionObserver(markSpy, { rootMargin: "0px 0px -55% 0px", threshold: 0 });
+        spyHeads.forEach(h => spyObs.observe(h));
+      }
+      markSpy();
+    }
+    function curSec() {
+      let s = "";
+      spyHeads.forEach(h => { if (h.getBoundingClientRect().top <= 110) s = h.id; });
+      return s;
+    }
+    function markSpy() {
+      const s = curSec();
+      for (const k in spyLinks) spyLinks[k].classList.toggle("here", k === s);
+    }
+
+    // 읽기 위치 기억 + 이어 읽기 칩
+    let posT;
+    function savePos() {
+      const { id } = current();
+      if (!chapterPages.includes(id)) return;
+      const doc = document.documentElement;
+      const room = doc.scrollHeight - window.innerHeight;
+      const pct = room <= 0 ? 100 : Math.min(100, Math.round(window.scrollY / room * 100));
+      saveKey(posKey, { p: id, s: curSec(), pct: pct });
+      drawResume();
+    }
+    function drawResume() {
+      const chip = document.getElementById("resumeChip");
+      const pos = loadPos();
+      const { id, sec } = current();
+      if (!pos || !chapterPages.includes(pos.p) || (pos.p === id && (pos.s || "") === (sec || ""))) {
+        chip.classList.remove("show");
+        return;
+      }
+      chip.href = "#" + pos.p + (pos.s ? "/" + pos.s : "");
+      chip.textContent = "이어 읽기 · " + titles[pos.p] + " " + pos.pct + "%";
+      chip.classList.add("show");
+    }
+    window.addEventListener("scroll", () => {
+      markSpy();
+      clearTimeout(posT);
+      posT = setTimeout(savePos, 400);
+    }, { passive: true });
+
+    // 각주·출처 호버 미리보기
+    const fnpop = document.createElement("div");
+    fnpop.id = "fnpop";
+    document.body.appendChild(fnpop);
+    let popSrc = null;
+    function hidePop() { fnpop.classList.remove("show"); popSrc = null; }
+    function placePop(a) {
+      const w = Math.min(340, window.innerWidth - 24);
+      fnpop.style.maxWidth = w + "px";
+      const r = a.getBoundingClientRect();
+      fnpop.style.left = Math.max(12, Math.min(r.left, window.innerWidth - w - 12)) + "px";
+      let y = r.top - fnpop.offsetHeight - 8;
+      if (y < 8) y = r.bottom + 8;
+      fnpop.style.top = y + "px";
+    }
+    function showPop(a) {
+      const li = document.getElementById(a.dataset.scroll);
+      if (!li) return;
+      const clone = li.cloneNode(true);
+      const back = clone.querySelector(".fnback");
+      if (back) back.remove();
+      fnpop.innerHTML = clone.innerHTML;
+      fnpop.classList.add("show");
+      placePop(a);
+      popSrc = a;
+    }
+    document.addEventListener("mouseover", e => {
+      const a = e.target.closest("sup.fnref a[data-scroll], sup.cit a[data-scroll]");
+      if (a) { if (popSrc !== a) showPop(a); return; }
+      if (!e.target.closest("#fnpop")) hidePop();
+    });
+    document.addEventListener("focusin", e => {
+      const a = e.target.closest("sup.fnref a[data-scroll], sup.cit a[data-scroll]");
+      if (a) showPop(a);
+    });
+    document.addEventListener("focusout", e => {
+      if (e.target.closest("sup.fnref a[data-scroll], sup.cit a[data-scroll]")) hidePop();
+    });
+    window.addEventListener("scroll", () => {
+      if (!popSrc) return;
+      const r = popSrc.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) hidePop();
+      else placePop(popSrc);
+    }, { passive: true });
+    window.addEventListener("hashchange", hidePop);
+    document.addEventListener("keydown", e => { if (e.key === "Escape") hidePop(); });
+
+    // 메모 내보내기
+    function download(name, text, type) {
+      const url = URL.createObjectURL(new Blob([text], { type: type }));
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 0);
+    }
+    function notesAll() {
+      const memos = loadMemos();
+      return chapterPages.filter(id => (memos[id] || "").trim()).
+        map(id => ({ title: titles[id] + " 관찰", body: memos[id], page: id })).
+        concat(loadNotes());
+    }
+    document.getElementById("noteExportMd").onclick = () => {
+      const all = notesAll();
+      if (!all.length) return;
+      const md = "# 내 메모 · 가격의 문법\n\n" +
+        all.map(n => "## " + (n.title || "무제") + "\n\n" + (n.body || "")).join("\n\n") + "\n";
+      download("chart-grammar-notes.md", md, "text/markdown");
+    };
+    document.getElementById("noteExportJson").onclick = () => {
+      const all = notesAll();
+      if (!all.length) return;
+      download("chart-grammar-notes.json", JSON.stringify(all, null, 2), "application/json");
+    };
     drawLex();
     render();
   </script>
