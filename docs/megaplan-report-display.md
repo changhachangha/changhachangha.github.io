@@ -33,12 +33,12 @@
 
 | 항목 | 결정 | 근거 |
 |---|---|---|
-| 모드 | 라이트 / 다크(먹) / 자동(기본, `prefers-color-scheme`) | 자동은 `@media (prefers-color-scheme: dark)` 안에서 `html[data-mode="system"]`에 먹 팔레트 복제 — JS 없이도 OS 전환 추종 |
+| 모드 | 라이트 / 다크(먹) / 자동(기본, `prefers-color-scheme`) | 부트 스크립트·`applyDisp`가 모드+`matchMedia`를 해석해 `<html data-dark>`를 토글. 먹 팔레트는 `html[data-dark]` 한 블록 — 복제 없음, `matchMedia` change 리스너로 OS 전환 추종 |
 | 테마 | 지류(현재) / 백지 / 세피아 — 라이트 배경 3종. 다크는 먹 단일 | `html[data-theme]` 오버라이드. 다크 블록을 뒤에 두어 theme과 무관하게 승리 |
 | 글꼴 | 명조 Noto Serif KR(기본) / 나눔명조 / 고운 바탕 / 고딕 IBM Plex Sans KR | 가독성 검증된 Google Fonts 한글. 마루부리는 GF 미등록이라 제외. `--serif` 하나만 remap |
 | 크기 | 작게 16 / 보통 17 / 크게 19px (`.page` 기준, `.lede` 연동) | 줄 길이 `--measure` 고정으로 ~40자/줄 유지 |
 | UI | 사이드바 하단 `.progress-wrap` 아래 '보기' 세그먼트 버튼 | 책/아카이브 톤, 플로팅 요소 없음. 모바일은 '목차' 버튼 경유 |
-| 그림 | 모든 테마에서 종이 카드 유지 | SVG가 자체 배경 보유 — 수정 0건 |
+| 그림 | 모든 테마에서 종이 카드 유지, 다크에서는 `filter: brightness(0.92)`로 눈부심만 눌림 | SVG가 자체 배경 보유 — 수정 0건 |
 | 저장 | `chart-grammar-display` = `{m,t,f,s}` | 기존 키 규약 재사용 |
 | FOUC | `<head>` 동기 부트 스크립트로 `<html>` dataset 확정 | 첫 페인트 전 적용 |
 | 인쇄 | `@media print`에 팔레트 리셋 | 다크 상태 인쇄 시 흰 글자 방지 |
@@ -68,8 +68,9 @@
 | --plate | #f7f1e6 | ← 고정 | ← | ← |
 | --on-pine | #f3eee4 | #f5f2ea | #f5f0e2 | #122019 |
 
-## 4. 남은 리스크
+## 4. 해결된 리스크 / 남은 고려사항
 
-- `data-mode="system"`용 media query에 먹 팔레트 25행 복제 — CSS 한계, 팔레트 수정 시 두 곳 동시 편집(주석 표기).
-- 폰트 2패밀리 추가는 css 규칙만 늘고, woff2는 실제 선택·렌더된 글리프 subset만 다운로드된다.
-- 고딕 선택 시 제목도 고딕으로 바뀐다(의도). 다크 재색 SVG는 별도 웨이브로 미룬다.
+- ~~system용 media query 팔레트 복제~~ → `data-dark` 해석 속성으로 단일 블록화. 대신 JS 부트 스크립트 의존(사이트 자체가 JS 필수라 실해 없음).
+- ~~선택 글꼴 2패밀리 css 규칙 비용~~ → 초기 렌더블로킹 css2는 기존 2패밀리(467KB)로 유지, 나눔명조·고운바탕(235KB)은 선택 시에만 `#extraFonts` 링크로 지연 삽입(woff2도 실사용 subset만).
+- 다크 그림은 종이 카드 유지 + `brightness(0.92)` 감쇠. 다크 재색 SVG는 여전히 별도 웨이브.
+- 고딕 선택 시 제목도 고딕으로 바뀐다(의도).

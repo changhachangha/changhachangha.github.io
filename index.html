@@ -28,11 +28,22 @@
       dh.dataset.theme = disp.t || "paper";
       dh.dataset.font = disp.f || "serif";
       dh.dataset.size = disp.s || "m";
+      if (dh.dataset.mode === "dark" ||
+          (dh.dataset.mode === "system" && matchMedia("(prefers-color-scheme: dark)").matches)) {
+        dh.setAttribute("data-dark", "");
+      }
+      if (dh.dataset.font === "myeongjo" || dh.dataset.font === "batang") {
+        var fl = document.createElement("link");
+        fl.id = "extraFonts";
+        fl.rel = "stylesheet";
+        fl.href = "https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&family=Gowun+Batang:wght@400;700&display=swap";
+        document.head.appendChild(fl);
+      }
     } catch (e) {}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400;600;700&family=Nanum+Myeongjo:wght@400;700&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --paper: #f3eee4;
@@ -62,8 +73,7 @@
       --serif: "Noto Serif KR", serif;
       --measure: 44rem;
     }
-    html[data-mode="light"] { color-scheme: light; }
-    html[data-mode="system"] { color-scheme: light dark; }
+    html[data-dark] { color-scheme: dark; }
     html[data-theme="white"] {
       --paper: #ffffff;
       --paper-2: #f6f6f3;
@@ -100,9 +110,8 @@
       --grid: rgba(36, 28, 17, 0.04);
       --on-pine: #f5f0e2;
     }
-    /* 먹(다크) 팔레트 — 아래 media query에 같은 값을 복제해 system 모드에도 적용 */
-    html[data-mode="dark"] {
-      color-scheme: dark;
+    /* 먹(다크) 팔레트 — data-dark는 부트 스크립트/applyDisp가 모드·OS 설정을 해석해 부여 */
+    html[data-dark] {
       --paper: #161310;
       --paper-2: #1f1b15;
       --ink: #e9e1cf;
@@ -124,32 +133,6 @@
       --grid: rgba(233, 225, 207, 0.045);
       --on-pine: #122019;
     }
-    @media (prefers-color-scheme: dark) {
-      /* html[data-mode="dark"]와 같은 먹 팔레트 — 팔레트 수정 시 두 곳을 함께 고칠 것 */
-      html[data-mode="system"] {
-        color-scheme: dark;
-        --paper: #161310;
-        --paper-2: #1f1b15;
-        --ink: #e9e1cf;
-        --ink-soft: #b5a98f;
-        --rule: #39322a;
-        --pine: #5fae93;
-        --pine-deep: #8cc9b2;
-        --bull: #5fae93;
-        --bear: #d18477;
-        --gold: #cfa75e;
-        --chip: #2b2620;
-        --shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
-        --th-bg: #262119;
-        --note-bg: #1c2923;
-        --warn-bg: #2c1d1a;
-        --memo-bg: #25201a;
-        --input-bg: #1b1712;
-        --faint: #8d8171;
-        --grid: rgba(233, 225, 207, 0.045);
-        --on-pine: #122019;
-      }
-    }
     html[data-font="myeongjo"] { --serif: "Nanum Myeongjo", "Noto Serif KR", serif; }
     html[data-font="batang"] { --serif: "Gowun Batang", "Noto Serif KR", serif; }
     html[data-font="sans"] { --serif: var(--sans); }
@@ -157,6 +140,8 @@
     html[data-size="s"] .lede { font-size: 18px; }
     html[data-size="l"] .page { font-size: 19px; }
     html[data-size="l"] .lede { font-size: 21px; }
+    /* 다크에서 종이 도판의 눈부심만 살짝 누른다 — SVG 팔레트는 그대로 */
+    html[data-dark] figure.fig img, html[data-dark] .atlas svg { filter: brightness(0.92); }
     * { box-sizing: border-box; }
     html, body { margin: 0; height: 100%; }
     body {
@@ -3899,6 +3884,16 @@
     const dispDef = { m: "system", t: "paper", f: "serif", s: "m" };
     const mqDark = matchMedia("(prefers-color-scheme: dark)");
     const themeMeta = { paper: "#f3eee4", white: "#ffffff", sepia: "#eadfc9" };
+    const extraFonts = "https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&family=Gowun+Batang:wght@400;700&display=swap";
+    function ensureFontLink(f) {
+      if (f !== "myeongjo" && f !== "batang") return;
+      if (document.getElementById("extraFonts")) return;
+      const l = document.createElement("link");
+      l.id = "extraFonts";
+      l.rel = "stylesheet";
+      l.href = extraFonts;
+      document.head.appendChild(l);
+    }
     function loadDisp() {
       try {
         const d = JSON.parse(localStorage.getItem(dispKey) || "{}");
@@ -3913,6 +3908,9 @@
       h.dataset.font = d.f;
       h.dataset.size = d.s;
       const dark = d.m === "dark" || (d.m === "system" && mqDark.matches);
+      if (dark) h.setAttribute("data-dark", "");
+      else h.removeAttribute("data-dark");
+      ensureFontLink(d.f);
       const meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.content = dark ? "#161310" : (themeMeta[d.t] || "#f3eee4");
       [["vsm", d.m], ["vst", d.t], ["vsf", d.f], ["vss", d.s]].forEach(([k, v]) => {
