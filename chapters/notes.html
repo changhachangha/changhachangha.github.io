@@ -6,16 +6,16 @@
         <p class="lede">본문 아래 칸에 적은 관찰이 여기로 모인다. 서버로 올라가지 않고 이 브라우저에만 남는다.</p>
         <div class="card">
           <h4>새 메모</h4>
-          <p style="font-size:13px;color:#8a7f70">항목에 묶지 않은 독립 기록.</p>
-          <input id="noteTitle" placeholder="제목" aria-label="메모 제목" style="width:100%;margin-bottom:8px;padding:8px 10px;border:1px solid var(--rule);border-radius:8px;font:inherit;background:#fffdf8" />
+          <p style="font-size:13px;color:var(--faint)">항목에 묶지 않은 독립 기록.</p>
+          <input id="noteTitle" placeholder="제목" aria-label="메모 제목" style="width:100%;margin-bottom:8px;padding:8px 10px;border:1px solid var(--rule);border-radius:8px;font:inherit;background:var(--input-bg)" />
           <textarea id="noteBody" placeholder="본문" aria-label="메모 본문"></textarea>
           <div style="margin-top:10px">
-            <button type="button" id="noteAdd" style="font:inherit;background:var(--pine);color:#f3eee4;border:0;border-radius:8px;padding:8px 14px;cursor:pointer">저장</button>
+            <button type="button" id="noteAdd" style="font:inherit;background:var(--pine);color:var(--on-pine);border:0;border-radius:8px;padding:8px 14px;cursor:pointer">저장</button>
           </div>
         </div>
         <div class="card" style="margin-top:10px">
           <h4>내보내기</h4>
-          <p style="font-size:13px;color:#8a7f70">이 브라우저에 쌓인 관찰과 독립 메모를 파일로 내린다. 다른 브라우저로 옮기거나 백업할 때 쓴다.</p>
+          <p style="font-size:13px;color:var(--faint)">이 브라우저에 쌓인 관찰과 독립 메모를 파일로 내린다. 다른 브라우저로 옮기거나 백업할 때 쓴다.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <button type="button" id="noteExportMd" style="font:inherit;background:var(--paper-2);color:var(--pine-deep);border:1px solid var(--rule);border-radius:8px;padding:8px 14px;cursor:pointer">Markdown</button>
             <button type="button" id="noteExportJson" style="font:inherit;background:var(--paper-2);color:var(--pine-deep);border:1px solid var(--rule);border-radius:8px;padding:8px 14px;cursor:pointer">JSON</button>

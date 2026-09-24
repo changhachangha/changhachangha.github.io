@@ -7,6 +7,7 @@
   <meta name="description" content="차트 기술적 분석을 문법으로 정리한 한국어 핸드북. 고전 이론·가격 구조·캔들·보조지표부터 볼륨 프로파일·시장의 결·리스크 관리·복기 루틴까지." />
   <link rel="canonical" href="https://changhachangha.github.io/" />
   <meta name="theme-color" content="#161412" />
+  <meta name="color-scheme" content="light dark" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="가격의 문법 · 차트 지식 창고" />
   <meta property="og:description" content="기술적 분석을 문법으로 정리한 한국어 핸드북" />
@@ -19,9 +20,19 @@
    "about":"기술적 분석","url":"https://changhachangha.github.io/",
    "bookFormat":"https://schema.org/EBook"}
   </script>
+  <script>
+    try {
+      var disp = JSON.parse(localStorage.getItem("chart-grammar-display") || "{}");
+      var dh = document.documentElement;
+      dh.dataset.mode = disp.m || "system";
+      dh.dataset.theme = disp.t || "paper";
+      dh.dataset.font = disp.f || "serif";
+      dh.dataset.size = disp.s || "m";
+    } catch (e) {}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400;600;700&family=Nanum+Myeongjo:wght@400;700&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --paper: #f3eee4;
@@ -38,10 +49,114 @@
       --sidebar-text: #d9d0c2;
       --chip: #ece4d6;
       --shadow: 0 18px 40px rgba(27, 24, 20, 0.08);
+      --th-bg: #ebe3d4;
+      --note-bg: #e7eee8;
+      --warn-bg: #f4e7e4;
+      --memo-bg: #efe8da;
+      --input-bg: #fffdf8;
+      --faint: #8a7f70;
+      --grid: rgba(27, 24, 20, 0.035);
+      --plate: #f7f1e6;
+      --on-pine: #f3eee4;
       --sans: "IBM Plex Sans KR", sans-serif;
       --serif: "Noto Serif KR", serif;
       --measure: 44rem;
     }
+    html[data-mode="light"] { color-scheme: light; }
+    html[data-mode="system"] { color-scheme: light dark; }
+    html[data-theme="white"] {
+      --paper: #ffffff;
+      --paper-2: #f6f6f3;
+      --ink: #191917;
+      --ink-soft: #4c4c48;
+      --rule: #e3e3dc;
+      --gold: #a07c3e;
+      --chip: #eeeeea;
+      --shadow: 0 18px 40px rgba(20, 20, 16, 0.07);
+      --th-bg: #efefe9;
+      --note-bg: #e9f0ea;
+      --warn-bg: #f6e9e6;
+      --memo-bg: #f0ece2;
+      --input-bg: #ffffff;
+      --faint: #857c6c;
+      --grid: rgba(25, 25, 23, 0.03);
+      --on-pine: #f5f2ea;
+    }
+    html[data-theme="sepia"] {
+      --paper: #eadfc9;
+      --paper-2: #f3ead8;
+      --ink: #241c11;
+      --ink-soft: #5c4d38;
+      --rule: #d6c6a8;
+      --gold: #9a7434;
+      --chip: #e3d5ba;
+      --shadow: 0 18px 40px rgba(36, 28, 17, 0.09);
+      --th-bg: #e4d6bb;
+      --note-bg: #e3ead6;
+      --warn-bg: #efdfd4;
+      --memo-bg: #e7dcc2;
+      --input-bg: #f8f1e0;
+      --faint: #8f8065;
+      --grid: rgba(36, 28, 17, 0.04);
+      --on-pine: #f5f0e2;
+    }
+    /* 먹(다크) 팔레트 — 아래 media query에 같은 값을 복제해 system 모드에도 적용 */
+    html[data-mode="dark"] {
+      color-scheme: dark;
+      --paper: #161310;
+      --paper-2: #1f1b15;
+      --ink: #e9e1cf;
+      --ink-soft: #b5a98f;
+      --rule: #39322a;
+      --pine: #5fae93;
+      --pine-deep: #8cc9b2;
+      --bull: #5fae93;
+      --bear: #d18477;
+      --gold: #cfa75e;
+      --chip: #2b2620;
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+      --th-bg: #262119;
+      --note-bg: #1c2923;
+      --warn-bg: #2c1d1a;
+      --memo-bg: #25201a;
+      --input-bg: #1b1712;
+      --faint: #8d8171;
+      --grid: rgba(233, 225, 207, 0.045);
+      --on-pine: #122019;
+    }
+    @media (prefers-color-scheme: dark) {
+      /* html[data-mode="dark"]와 같은 먹 팔레트 — 팔레트 수정 시 두 곳을 함께 고칠 것 */
+      html[data-mode="system"] {
+        color-scheme: dark;
+        --paper: #161310;
+        --paper-2: #1f1b15;
+        --ink: #e9e1cf;
+        --ink-soft: #b5a98f;
+        --rule: #39322a;
+        --pine: #5fae93;
+        --pine-deep: #8cc9b2;
+        --bull: #5fae93;
+        --bear: #d18477;
+        --gold: #cfa75e;
+        --chip: #2b2620;
+        --shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+        --th-bg: #262119;
+        --note-bg: #1c2923;
+        --warn-bg: #2c1d1a;
+        --memo-bg: #25201a;
+        --input-bg: #1b1712;
+        --faint: #8d8171;
+        --grid: rgba(233, 225, 207, 0.045);
+        --on-pine: #122019;
+      }
+    }
+    html[data-font="myeongjo"] { --serif: "Nanum Myeongjo", "Noto Serif KR", serif; }
+    html[data-font="batang"] { --serif: "Gowun Batang", "Noto Serif KR", serif; }
+    html[data-font="sans"] { --serif: var(--sans); }
+    html[data-size="s"] .page { font-size: 16px; }
+    html[data-size="s"] .lede { font-size: 18px; }
+    html[data-size="l"] .page { font-size: 19px; }
+    html[data-size="l"] .lede { font-size: 21px; }
     * { box-sizing: border-box; }
     html, body { margin: 0; height: 100%; }
     body {
@@ -49,6 +164,7 @@
       background: var(--paper);
       color: var(--ink);
       letter-spacing: -0.01em;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
     body::before {
       content: "";
@@ -56,8 +172,8 @@
       inset: 0;
       pointer-events: none;
       background-image:
-        linear-gradient(rgba(27,24,20,0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(27,24,20,0.035) 1px, transparent 1px);
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
       background-size: 28px 28px;
       mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
       z-index: 0;
@@ -181,7 +297,7 @@
     .card h3, .card h4 { margin-top: 0; }
     .card.home-card { cursor: pointer; min-height: 150px; transition: transform 0.15s ease; }
     .card.home-card:hover { transform: translateY(-2px); }
-    .card .meta { font-size: 12px; color: #8a7f70; letter-spacing: 0.08em; margin-bottom: 8px; }
+    .card .meta { font-size: 12px; color: var(--faint); letter-spacing: 0.08em; margin-bottom: 8px; }
     table {
       width: 100%;
       border-collapse: collapse;
@@ -195,7 +311,7 @@
       text-align: left;
       vertical-align: top;
     }
-    th { background: #ebe3d4; font-weight: 600; }
+    th { background: var(--th-bg); font-weight: 600; }
     .tag {
       display: inline-block;
       font-size: 11px;
@@ -209,14 +325,14 @@
     .note {
       border-left: 3px solid var(--pine);
       padding: 12px 16px;
-      background: #e7eee8;
+      background: var(--note-bg);
       margin: 1.4em 0;
       font-size: 15px;
     }
     .warn {
       border-left: 3px solid var(--bear);
       padding: 12px 16px;
-      background: #f4e7e4;
+      background: var(--warn-bg);
       margin: 1.4em 0;
       font-size: 15px;
     }
@@ -226,7 +342,7 @@
       gap: 14px;
     }
     .atlas .card { padding: 14px; }
-    .atlas svg { width: 100%; height: 120px; display: block; background: #f7f1e6; border-radius: 8px; }
+    .atlas svg { width: 100%; height: 120px; display: block; background: var(--plate); border-radius: 8px; }
     .atlas figcaption { margin-top: 10px; font-size: 14px; font-weight: 600; }
     .atlas p { font-size: 13px; color: var(--ink-soft); margin: 4px 0 0; }
     .search {
@@ -264,18 +380,18 @@
       padding: 8px 10px;
     }
     .lex-item { margin-bottom: 10px; }
-    .lex-item .aka { font-size: 12px; color: #8a7f70; }
+    .lex-item .aka { font-size: 12px; color: var(--faint); }
     .lex-item a { color: var(--pine-deep); }
     .memo {
       margin-top: 36px;
-      background: #efe8da;
+      background: var(--memo-bg);
     }
     textarea {
       width: 100%;
       min-height: 90px;
       border: 1px solid var(--rule);
       border-radius: 10px;
-      background: #fffdf8;
+      background: var(--input-bg);
       font: inherit;
       padding: 10px;
       resize: vertical;
@@ -360,9 +476,9 @@
       padding: 14px;
       box-shadow: var(--shadow);
     }
-    figure.fig img { width: 100%; display: block; border-radius: 8px; background: #f7f1e6; }
+    figure.fig img { width: 100%; display: block; border-radius: 8px; background: var(--plate); }
     figure.fig figcaption { margin-top: 10px; font-size: 13px; color: var(--ink-soft); line-height: 1.6; }
-    figure.fig figcaption .src { display: block; font-size: 11px; color: #8a7f70; margin-top: 4px; }
+    figure.fig figcaption .src { display: block; font-size: 11px; color: var(--faint); margin-top: 4px; }
     sup.fnref, sup.cit { font-size: 0.72em; line-height: 0; }
     sup.fnref a, sup.cit a { color: var(--pine); text-decoration: none; cursor: pointer; }
     .footnotes, .sources {
@@ -394,7 +510,7 @@
       top: 0;
       z-index: 9;
       background: var(--pine-deep);
-      color: #f3eee4;
+      color: var(--on-pine);
       padding: 10px 14px;
       border: 0;
       border-radius: 0 0 8px 0;
@@ -438,6 +554,34 @@
     }
     #resumeChip.show { display: block; }
     #resumeChip:hover { background: #241f1b; }
+    .view-settings { margin: 12px 10px 0; }
+    .vs-row { margin-top: 10px; }
+    .vs-row > span {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: #7d7467;
+      margin-bottom: 5px;
+    }
+    .seg { display: flex; flex-wrap: wrap; gap: 4px; }
+    .seg button {
+      font: inherit;
+      font-size: 12px;
+      color: #d9d0c2;
+      background: #241f1b;
+      border: 1px solid #3a342d;
+      border-radius: 7px;
+      padding: 5px 9px;
+      cursor: pointer;
+    }
+    .seg button:hover { border-color: #8d8374; }
+    .seg button.on {
+      background: #d7b56a;
+      border-color: #d7b56a;
+      color: #161412;
+      font-weight: 600;
+    }
+    .seg button:focus-visible { outline: 2px solid #d7b56a; outline-offset: 1px; }
     figure.fig { content-visibility: auto; contain-intrinsic-size: auto 420px; }
     .card, table { content-visibility: auto; contain-intrinsic-size: auto 260px; }
     @media (max-width: 980px) {
@@ -458,6 +602,25 @@
       .menu-btn { display: block; }
     }
     @media print {
+      html[data-mode], html[data-theme] {
+        --paper: #ffffff;
+        --paper-2: #ffffff;
+        --ink: #1b1814;
+        --ink-soft: #4a453c;
+        --rule: #ddd3c3;
+        --pine: #2c5a4c;
+        --pine-deep: #1d3d34;
+        --bear: #8f3d3a;
+        --gold: #b08948;
+        --chip: #eeeeea;
+        --shadow: none;
+        --th-bg: #efefe9;
+        --note-bg: #e9f0ea;
+        --warn-bg: #f6e9e6;
+        --memo-bg: #f0ece2;
+        --input-bg: #ffffff;
+        --faint: #857c6c;
+      }
       body::before, aside, .menu-btn, #memoDock, #fnpop, .skip { display: none !important; }
       * { content-visibility: visible !important; }
       #app { display: block; }
@@ -532,6 +695,38 @@
         <span id="progressLabel">열람 0 / 19</span>
         <div class="bar"><i id="progressBar"></i></div>
         <a id="resumeChip" href="#home">이어 읽기</a>
+      </div>
+      <div class="nav-group">보기</div>
+      <div class="view-settings">
+        <div class="vs-row"><span>모드</span>
+          <div class="seg" role="group" aria-label="화면 모드">
+            <button type="button" data-vsm="light" aria-pressed="false">라이트</button>
+            <button type="button" data-vsm="dark" aria-pressed="false">다크</button>
+            <button type="button" data-vsm="system" aria-pressed="false">자동</button>
+          </div>
+        </div>
+        <div class="vs-row"><span>테마</span>
+          <div class="seg" role="group" aria-label="라이트 배경 테마">
+            <button type="button" data-vst="paper" aria-pressed="false">지류</button>
+            <button type="button" data-vst="white" aria-pressed="false">백지</button>
+            <button type="button" data-vst="sepia" aria-pressed="false">세피아</button>
+          </div>
+        </div>
+        <div class="vs-row"><span>글꼴</span>
+          <div class="seg" role="group" aria-label="본문 글꼴">
+            <button type="button" data-vsf="serif" aria-pressed="false">명조</button>
+            <button type="button" data-vsf="myeongjo" aria-pressed="false">나눔</button>
+            <button type="button" data-vsf="batang" aria-pressed="false">바탕</button>
+            <button type="button" data-vsf="sans" aria-pressed="false">고딕</button>
+          </div>
+        </div>
+        <div class="vs-row"><span>크기</span>
+          <div class="seg" role="group" aria-label="본문 크기">
+            <button type="button" data-vss="s" aria-pressed="false">작게</button>
+            <button type="button" data-vss="m" aria-pressed="false">보통</button>
+            <button type="button" data-vss="l" aria-pressed="false">크게</button>
+          </div>
+        </div>
       </div>
     </aside>
 
@@ -3177,16 +3372,16 @@
         <p class="lede">본문 아래 칸에 적은 관찰이 여기로 모인다. 서버로 올라가지 않고 이 브라우저에만 남는다.</p>
         <div class="card">
           <h4>새 메모</h4>
-          <p style="font-size:13px;color:#8a7f70">항목에 묶지 않은 독립 기록.</p>
-          <input id="noteTitle" placeholder="제목" aria-label="메모 제목" style="width:100%;margin-bottom:8px;padding:8px 10px;border:1px solid var(--rule);border-radius:8px;font:inherit;background:#fffdf8" />
+          <p style="font-size:13px;color:var(--faint)">항목에 묶지 않은 독립 기록.</p>
+          <input id="noteTitle" placeholder="제목" aria-label="메모 제목" style="width:100%;margin-bottom:8px;padding:8px 10px;border:1px solid var(--rule);border-radius:8px;font:inherit;background:var(--input-bg)" />
           <textarea id="noteBody" placeholder="본문" aria-label="메모 본문"></textarea>
           <div style="margin-top:10px">
-            <button type="button" id="noteAdd" style="font:inherit;background:var(--pine);color:#f3eee4;border:0;border-radius:8px;padding:8px 14px;cursor:pointer">저장</button>
+            <button type="button" id="noteAdd" style="font:inherit;background:var(--pine);color:var(--on-pine);border:0;border-radius:8px;padding:8px 14px;cursor:pointer">저장</button>
           </div>
         </div>
         <div class="card" style="margin-top:10px">
           <h4>내보내기</h4>
-          <p style="font-size:13px;color:#8a7f70">이 브라우저에 쌓인 관찰과 독립 메모를 파일로 내린다. 다른 브라우저로 옮기거나 백업할 때 쓴다.</p>
+          <p style="font-size:13px;color:var(--faint)">이 브라우저에 쌓인 관찰과 독립 메모를 파일로 내린다. 다른 브라우저로 옮기거나 백업할 때 쓴다.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <button type="button" id="noteExportMd" style="font:inherit;background:var(--paper-2);color:var(--pine-deep);border:1px solid var(--rule);border-radius:8px;padding:8px 14px;cursor:pointer">Markdown</button>
             <button type="button" id="noteExportJson" style="font:inherit;background:var(--paper-2);color:var(--pine-deep);border:1px solid var(--rule);border-radius:8px;padding:8px 14px;cursor:pointer">JSON</button>
@@ -3698,6 +3893,47 @@
       if (!all.length) return;
       download("chart-grammar-notes.json", JSON.stringify(all, null, 2), "application/json");
     };
+
+    // 보기 설정: 모드·테마·글꼴·크기
+    const dispKey = "chart-grammar-display";
+    const dispDef = { m: "system", t: "paper", f: "serif", s: "m" };
+    const mqDark = matchMedia("(prefers-color-scheme: dark)");
+    const themeMeta = { paper: "#f3eee4", white: "#ffffff", sepia: "#eadfc9" };
+    function loadDisp() {
+      try {
+        const d = JSON.parse(localStorage.getItem(dispKey) || "{}");
+        return { m: d.m || dispDef.m, t: d.t || dispDef.t, f: d.f || dispDef.f, s: d.s || dispDef.s };
+      } catch (e) { return { ...dispDef }; }
+    }
+    function applyDisp() {
+      const d = loadDisp();
+      const h = document.documentElement;
+      h.dataset.mode = d.m;
+      h.dataset.theme = d.t;
+      h.dataset.font = d.f;
+      h.dataset.size = d.s;
+      const dark = d.m === "dark" || (d.m === "system" && mqDark.matches);
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.content = dark ? "#161310" : (themeMeta[d.t] || "#f3eee4");
+      [["vsm", d.m], ["vst", d.t], ["vsf", d.f], ["vss", d.s]].forEach(([k, v]) => {
+        document.querySelectorAll("[data-" + k + "]").forEach(b => {
+          const on = b.dataset[k] === v;
+          b.classList.toggle("on", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+      });
+    }
+    document.querySelectorAll("[data-vsm],[data-vst],[data-vsf],[data-vss]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const d = loadDisp();
+        const k = "vsm" in btn.dataset ? "m" : "vst" in btn.dataset ? "t" : "vsf" in btn.dataset ? "f" : "s";
+        d[k] = btn.dataset["vs" + k];
+        saveKey(dispKey, d);
+        applyDisp();
+      });
+    });
+    mqDark.addEventListener("change", applyDisp);
+    applyDisp();
     drawLex();
     render();
   </script>
