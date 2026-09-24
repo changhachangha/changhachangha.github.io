@@ -1,5 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 260" font-family="IBM Plex Sans KR, sans-serif">
-  <rect width="700" height="260" fill="#f7f1e6"/>
   <line x1="240" y1="40" x2="240" y2="230" stroke="#b08948" stroke-width="1" stroke-dasharray="3 5"/>
   <line x1="470" y1="40" x2="470" y2="230" stroke="#b08948" stroke-width="1" stroke-dasharray="3 5"/>
   <!-- 장악형 -->

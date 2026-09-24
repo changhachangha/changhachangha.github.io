@@ -1,5 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 270" font-family="IBM Plex Sans KR, sans-serif">
-  <rect width="700" height="270" fill="#f7f1e6"/>
   <!-- 왼쪽: 이름 없는 형상 -->
   <path d="M60 200 L95 140 L130 168 L165 110 L200 152 L235 118 L270 158 L302 132" fill="none" stroke="#4a453c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
   <line x1="60" y1="168" x2="302" y2="168" stroke="#b08948" stroke-width="1.2" stroke-dasharray="6 4"/>

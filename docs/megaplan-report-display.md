@@ -74,3 +74,14 @@
 - ~~선택 글꼴 2패밀리 css 규칙 비용~~ → 초기 렌더블로킹 css2는 기존 2패밀리(467KB)로 유지, 나눔명조·고운바탕(235KB)은 선택 시에만 `#extraFonts` 링크로 지연 삽입(woff2도 실사용 subset만).
 - 다크 그림은 종이 카드 유지 + `brightness(0.92)` 감쇠. 다크 재색 SVG는 여전히 별도 웨이브.
 - 고딕 선택 시 제목도 고딕으로 바뀐다(의도).
+
+---
+
+## 5. 실행 결과 — 다크 재색 SVG 웨이브 (2026-09-24)
+
+- **방식**: `images/{pid}/{name}.dark.svg` 변형 73개를 `scripts/make_dark.py`가 생성(순수 hex 치환). `applyDisp`가 `data-dark` 해석 후 `swapFigs(dark)`로 `.page img`의 src를 `.svg`↔`.dark.svg` 스왑. 인라인 SVG(atlas 8·hero 1)는 src 스왑이 불가라 `--svg-*`/`--hero-*` CSS 변수로 재색.
+- **도판 배경**: 기본 SVG 72개의 full-bleed `<rect fill="#f7f1e6">` 캔버스를 제거해 배경을 `--plate`로 이전. `--plate`가 테마를 따라간다 — 지류 `#f7f1e6`·백지 `#f6f6f3`·세피아 `#f3ead8`·먹 `#161310`(페이지 동화). 다크 변형은 `#161310` 캔버스를 다시 칠해 인쇄 폴백을 확보.
+- **인쇄**: `beforeprint`에서 라이트 스왑, `afterprint`에서 복원. print 팔레트 리셋에 `--plate`+`--svg-*`+`--hero-*` 추가.
+- **동기화 규약**: `build.py --check`가 `.dark.svg` 누락·스테일·잔여 캔버스 rect를 경고. STYLE_GUIDE §4에 재생성 규약 기재.
+- **래스터 예외**: `theories/ichimoku.png`는 재색 불가 — `img[src$=".png"]`에 기존 `brightness(.92)`만 유지.
+- **검증**: `make_dark.py --check`·`build.py --check` 0/0. Playwright — 라이트 픽셀 동일(plate=지류), 다크 스왑+페이지 동화, 백지/세피아 plate 추종, atlas/hero 재색, beforeprint/afterprint 스왑, printToPDF에서 라이트 도판, JS 오류 0. 기존 test_display 회귀 통과.

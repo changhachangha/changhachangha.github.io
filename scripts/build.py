@@ -22,6 +22,12 @@ ROOT = Path(__file__).resolve().parent.parent
 INDEX = ROOT / "index.html"
 CH_DIR = ROOT / "chapters"
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+try:
+    from make_dark import find_canvas_rect, gen_dark
+except Exception:
+    find_canvas_rect = gen_dark = None
+
 LEX_RE = re.compile(r"<!--\s*LEX:\s*(\[.*?\])\s*-->", re.S)
 FLAG_RE = re.compile(r"<!--\s*(STRUCTURE-ONLY|NO-SOURCES|NO-FIG)\s*-->")
 SEC_RE = '<section class="page" id="page-%s">(.*?)</section>'
@@ -207,6 +213,15 @@ def check(filter_ids=None):
                 warns.append(f"{pid}: 외부/인라인 이미지 — 로컬 저장 권장 {srcp[:60]}")
             elif not (ROOT / srcp).exists():
                 errors.append(f"{pid}: 이미지 파일 없음 — {srcp}")
+            elif srcp.endswith(".svg") and gen_dark:
+                base = (ROOT / srcp).read_text(encoding="utf-8")
+                if find_canvas_rect(base):
+                    warns.append(f"{pid}: 캔버스 배경 rect — {srcp} (make_dark.py --strip-plate)")
+                darkp = ROOT / (srcp[:-4] + ".dark.svg")
+                if not darkp.exists():
+                    warns.append(f"{pid}: 다크 변형 없음 — {srcp[:-4]}.dark.svg (make_dark.py)")
+                elif darkp.read_text(encoding="utf-8") != gen_dark(base):
+                    warns.append(f"{pid}: 다크 변형 스테일 — {srcp} (make_dark.py 재실행)")
 
         # 길이
         n = text_len(sec)

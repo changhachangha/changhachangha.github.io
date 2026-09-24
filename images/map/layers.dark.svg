@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" font-family="IBM Plex Sans KR, sans-serif">
+  <rect width="720" height="400" fill="#161310"/>
+  <text x="20" y="24" font-size="12" fill="#8d8171" letter-spacing="1">SEVEN LAYERS · 일곱 개의 층</text>
+
+  <!-- row template: band color = meta kind (green 주장 / gold 도구 / red 언어) -->
+  <g>
+    <rect x="20" y="38" width="680" height="44" rx="6" fill="#262119" stroke="#7a6c58"/>
+    <rect x="20" y="38" width="8" height="44" rx="4" fill="#5fae93"/>
+    <text x="44" y="57" font-size="14" font-weight="600" fill="#b5a98f">1 시장 이론 <tspan font-size="10" fill="#8d8171" font-weight="400">Market theories</tspan></text>
+    <text x="44" y="74" font-size="11" fill="#9a8d78">다우, 와이코프, 엘리엇, 간, 허스트, 일목 3론, 경매시장</text>
+    <text x="688" y="63" font-size="11" fill="#5fae93" text-anchor="end">주장 claim</text>
+  </g>
+  <g>
+    <rect x="20" y="90" width="680" height="44" rx="6" fill="#262119" stroke="#7a6c58"/>
+    <rect x="20" y="90" width="8" height="44" rx="4" fill="#cfa75e"/>
+    <text x="44" y="109" font-size="14" font-weight="600" fill="#b5a98f">2 표현 도구 <tspan font-size="10" fill="#8d8171" font-weight="400">Display tools</tspan></text>
+    <text x="44" y="126" font-size="11" fill="#9a8d78">캔들, 렌코, P&amp;F, 하이킨아시, TPO, 풋프린트</text>
+    <text x="688" y="115" font-size="11" fill="#cfa75e" text-anchor="end">표현 display</text>
+  </g>
+  <g>
+    <rect x="20" y="142" width="680" height="44" rx="6" fill="#262119" stroke="#7a6c58"/>
+    <rect x="20" y="142" width="8" height="44" rx="4" fill="#cfa75e"/>
+    <text x="44" y="161" font-size="14" font-weight="600" fill="#b5a98f">3 구조 읽기 <tspan font-size="10" fill="#8d8171" font-weight="400">Structure reading</tspan></text>
+    <text x="44" y="178" font-size="11" fill="#9a8d78">지지저항, 채널, HH/HL, BOS/CHoCH</text>
+    <text x="688" y="167" font-size="11" fill="#cfa75e" text-anchor="end">문법 grammar</text>
+  </g>
+  <g>
+    <rect x="20" y="194" width="680" height="44" rx="6" fill="#262119" stroke="#7a6c58"/>
+    <rect x="20" y="194" width="8" height="44" rx="4" fill="#cfa75e"/>
+    <text x="44" y="213" font-size="14" font-weight="600" fill="#b5a98f">4 패턴 사전 <tspan font-size="10" fill="#8d8171" font-weight="400">Pattern dictionary</tspan></text>
+    <text x="44" y="230" font-size="11" fill="#9a8d78">머리어깨, 삼각, 깃발, 대표 캔들, 하모닉</text>
+    <text x="688" y="219" font-size="11" fill="#cfa75e" text-anchor="end">사전 dictionary</text>
+  </g>
+  <g>
+    <rect x="20" y="246" width="680" height="44" rx="6" fill="#262119" stroke="#7a6c58"/>
+    <rect x="20" y="246" width="8" height="44" rx="4" fill="#cfa75e"/>
+    <text x="44" y="265" font-size="14" font-weight="600" fill="#b5a98f">5 비율·시간 <tspan font-size="10" fill="#8d8171" font-weight="400">Ratios &amp; time</tspan></text>
+    <text x="44" y="282" font-size="11" fill="#9a8d78">피보나치, 피벗, 피치포크, 간 각도, 일목 수치</text>
+    <text x="688" y="271" font-size="11" fill="#cfa75e" text-anchor="end">격자 grid</text>
+  </g>
+  <g>
+    <rect x="20" y="298" width="680" height="44" rx="6" fill="#262119" stroke="#7a6c58"/>
+    <rect x="20" y="298" width="8" height="44" rx="4" fill="#cfa75e"/>
+    <text x="44" y="317" font-size="14" font-weight="600" fill="#b5a98f">6 보조지표 <tspan font-size="10" fill="#8d8171" font-weight="400">Indicators</tspan></text>
+    <text x="44" y="334" font-size="11" fill="#9a8d78">MA, MACD, ADX, RSI, 볼린저, ATR, VWAP, OBV, VP</text>
+    <text x="688" y="323" font-size="11" fill="#cfa75e" text-anchor="end">변환 transform</text>
+  </g>
+  <g>
+    <rect x="20" y="350" width="680" height="44" rx="6" fill="#262119" stroke="#7a6c58"/>
+    <rect x="20" y="350" width="8" height="44" rx="4" fill="#d18477"/>
+    <text x="44" y="369" font-size="14" font-weight="600" fill="#b5a98f">7 현대 언어 <tspan font-size="10" fill="#8d8171" font-weight="400">Modern language</tspan></text>
+    <text x="44" y="386" font-size="11" fill="#9a8d78">오더블록, FVG, 스윕 — 상당 부분 와이코프 재명명</text>
+    <text x="688" y="375" font-size="11" fill="#d18477" text-anchor="end">언어 renaming</text>
+  </g>
+</svg>
