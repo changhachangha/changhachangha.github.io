@@ -1,2 +1,8 @@
 # changhachangha.github.io
 가격의 문법 · 차트 기술적 분석 지식 창고
+
+## 작업 흐름
+1. `make setup` — 새 워크트리 준비 (python3만 필요)
+2. 작업 — 챕터는 `chapters/*.html`에서 고치고 `python3 scripts/build.py`로 반영 (`docs/STYLE_GUIDE.md`)
+3. `make verify` — 문법·`build.py --check`·`make_dark.py --check`, 실패하면 0이 아닌 종료코드
+4. PR → 머지 뒤 `make health`로 배포 사이트 확인
