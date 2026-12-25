@@ -2,6 +2,7 @@
 
 바깥에 요청을 보내지 않는다: curl과 python은 가짜 셸 함수로 바꾸고 PATH에서 뺀다.
 """
+import locale
 import os
 import shutil
 import subprocess
@@ -12,6 +13,30 @@ from pathlib import Path
 DEV = Path(__file__).resolve().parents[1]
 SETUP = str(DEV / "setup.sh")
 HEALTH = str(DEV / "health.sh")
+
+
+def utf8_locale():
+    """이 기계에 있는 UTF-8 로케일 이름 하나 (없으면 None).
+    make setup은 보통 UTF-8 로케일에서 돌고, 그때만 드러나는 셸 버그가 있다
+    (bash 3.2는 $PY 바로 뒤의 한글 바이트를 변수 이름에 붙인다)."""
+    names = [os.environ.get(k, "") for k in ("LC_ALL", "LC_CTYPE", "LANG")]
+    names += ["C.UTF-8", "C.utf8", "en_US.UTF-8", "en_US.utf8"]
+    saved = locale.setlocale(locale.LC_CTYPE)
+    try:
+        for name in names:
+            if not name.lower().replace("-", "").endswith(".utf8"):
+                continue
+            try:
+                locale.setlocale(locale.LC_CTYPE, name)
+            except locale.Error:
+                continue
+            return name
+        return None
+    finally:
+        locale.setlocale(locale.LC_CTYPE, saved)
+
+
+UTF8 = utf8_locale()
 
 # 가짜 curl과 python은 셸 함수다. 새로 만든 실행 파일은 macOS에서 처음 실행할 때
 # 수십 ms씩 걸려서, 파일 대신 함수를 정의한 뒤 같은 셸에서 대상 스크립트를 읽어 돌린다.
@@ -48,10 +73,12 @@ class ShellTest(unittest.TestCase):
 
     def sh(self, path, env, fakes=True):
         e = {"PATH": str(self.bare), "FAKE_LOG": str(self.log)}
+        if UTF8:  # 실제 make setup처럼 UTF-8 로케일에서 돌린다
+            e.update(LANG=UTF8, LC_ALL=UTF8)
         e.update(env)
         code = (FAKES if fakes else "") + '\n. "$1"\n'
         p = subprocess.run(["/bin/sh", "-c", code, "sh", path], env=e, stdout=subprocess.PIPE,
-                           stderr=subprocess.PIPE, universal_newlines=True)
+                           stderr=subprocess.PIPE, encoding="utf-8", errors="replace")
         return p.returncode, p.stdout, p.stderr
 
     def health(self, **env):
@@ -81,9 +108,11 @@ class ShellTest(unittest.TestCase):
         self.assertIn("--version 실패 (exit 1: xcrun: error", err)
 
     def test_setup_not_python3(self):
+        # UTF8이 있으면 그 로케일에서 돈다 (고치기 전 bash 3.2: "PY\xea: unbound variable")
         rc, out, err = self.setup(FAKE_PY_OUT="Python 2.7.18")
-        self.assertNotEqual(rc, 0)
-        self.assertIn("python3가 아님", err)
+        self.assertEqual(rc, 1, err)
+        self.assertNotIn("setup: ok", out)
+        self.assertEqual(err.strip().splitlines(), ["setup: fakepy가 python3가 아님 (Python 2.7.18)"])
 
     def test_setup_missing(self):
         rc, _, err = self.setup(PYTHON=str(self.tmp / "nope"))

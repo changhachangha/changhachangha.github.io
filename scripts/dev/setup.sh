@@ -18,6 +18,6 @@ if [ "$RC" -ne 0 ]; then
 fi
 case "$VER" in
   "Python 3."*) ;;
-  *) echo "setup: $PY가 python3가 아님 ($(printf '%s\n' "$VER" | head -n 1))" >&2; exit 1 ;;
+  *) echo "setup: ${PY}가 python3가 아님 ($(printf '%s\n' "$VER" | head -n 1))" >&2; exit 1 ;;
 esac
 echo "setup: ok ($VER, 설치할 의존성 없음)"
