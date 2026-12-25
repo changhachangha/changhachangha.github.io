@@ -7,8 +7,8 @@
   dark-check   python3 scripts/make_dark.py --check  (docs/STYLE_GUIDE·display 보고서의 동기화 검사)
 
 하나라도 0이 아닌 종료코드(신호로 죽은 경우 포함)이면 실패한다.
-검사 스크립트가 요약 줄(`-- errors N / warnings M`)을 내지 않거나
-문법 검사 대상이 0개여도 "검사가 돌지 않음"으로 보고 실패한다.
+검사 스크립트의 마지막 줄이 `-- errors 0 / warnings M`이 아니거나
+단계의 검사 대상(파일·페이지·SVG)이 0개여도 "검사가 돌지 않음"으로 보고 실패한다.
 """
 import re
 import subprocess
@@ -19,7 +19,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PY = sys.executable or "python3"
-SUMMARY_RE = re.compile(r"^-- errors \d+ / warnings \d+$", re.M)
+# 비어 있지 않은 마지막 줄만 본다 (re.M 없음: ^는 출력의 맨 처음)
+SUMMARY_RE = re.compile(r"(?:^|\n)-- errors 0 / warnings \d+\s*\Z")
+COUNT_RE = re.compile(r"(?:^|\n)targets=(\d+)\s*\Z")
 
 
 def run(cmd):
@@ -51,20 +53,35 @@ def step_syntax():
     return rc, "\n".join(out) + "\n"
 
 
-def script_step(script):
+def script_step(script, label, count_expr):
+    """count_expr: 검사 스크립트와 같은 함수로 검사 대상을 나열하는 식."""
+    count_code = ("import sys; sys.path.insert(0, 'scripts'); "
+                  f"import {Path(script).stem}; print('targets=%d' % len(list({count_expr})))")
+
     def fn():
-        rc, out = run([PY, script, "--check"])
+        # -u: stderr가 섞여도 출력 순서가 실제 순서와 같아야 마지막 줄을 믿을 수 있다
+        rc, out = run([PY, "-u", script, "--check"])
         if rc == 0 and not SUMMARY_RE.search(out):
             rc = 1
-            out += f"ERROR {script}: 요약 줄이 없음 — 검사가 끝까지 돌지 않음\n"
+            out += f"\nERROR {script}: 마지막 줄이 errors 0 요약 줄이 아님\n"
+        crc, cout = run([PY, "-B", "-c", count_code])  # -B: __pycache__를 쓰지 않음
+        m = COUNT_RE.search(cout)
+        if crc != 0 or not m:
+            return rc or 1, out + f"{cout}\nERROR {script}: {label} 수를 세지 못함\n"
+        out += f"검사 대상: {label} {m.group(1)}\n"
+        if int(m.group(1)) == 0:
+            rc = rc or 1
+            out += f"ERROR {script}: 검사 대상이 0개\n"
         return rc, out
     return fn
 
 
 STEPS = [
     ("syntax", step_syntax),
-    ("build-check", script_step("scripts/build.py")),
-    ("dark-check", script_step("scripts/make_dark.py")),
+    ("build-check", script_step(
+        "scripts/build.py", "페이지", "build.page_ids(build.read_index())")),
+    ("dark-check", script_step(
+        "scripts/make_dark.py", "SVG", "make_dark.iter_svgs()")),
 ]
 
 
