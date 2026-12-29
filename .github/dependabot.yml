@@ -1,0 +1,29 @@
+# Dependabot: 매일 06:00 KST minor·patch 그룹 자동 최신화 (Item 277)
+# 레포의 패키지 생태계는 GitHub Actions(.github/workflows) 하나뿐이다.
+# package.json / requirements*.txt / Dockerfile 없음 (scripts/는 표준 라이브러리만 쓰는 Python).
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "daily"
+      time: "06:00"
+      timezone: "Asia/Seoul"
+    open-pull-requests-limit: 2
+    groups:
+      minor-and-patch:
+        applies-to: version-updates
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+      security-updates:
+        applies-to: security-updates
+        patterns:
+          - "*"
+    ignore:
+      # major 버전은 깨짐 위험이 있어 자동 PR 대상에서 뺀다 (수동 판단)
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
