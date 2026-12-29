@@ -13,6 +13,7 @@ from pathlib import Path
 DEV = Path(__file__).resolve().parents[1]
 SETUP = str(DEV / "setup.sh")
 HEALTH = str(DEV / "health.sh")
+DEFAULT_URL = "https://changhachangha.github.io/"  # HEALTH_URL을 주지 않았을 때 (가짜 curl이라 요청은 안 나간다)
 
 
 def utf8_locale():
@@ -82,8 +83,9 @@ class ShellTest(unittest.TestCase):
         return p.returncode, p.stdout, p.stderr
 
     def health(self, **env):
+        # HEALTH_URL=None이면 넘기지 않는다 (기본 주소, 엄격 모드 아님)
         env.setdefault("HEALTH_URL", "https://example.invalid/")
-        return self.sh(HEALTH, env)
+        return self.sh(HEALTH, {k: v for k, v in env.items() if v is not None})
 
     def setup(self, **env):
         env.setdefault("PYTHON", "fakepy")
@@ -136,18 +138,62 @@ class ShellTest(unittest.TestCase):
         self.assertEqual(self.curl_calls(), 1)
 
     def test_health_unwritable_tmpdir_connection_refused(self):
-        rc, out, _ = self.health(FAKE_CODE="000", FAKE_RC="7", TMPDIR=str(self.tmp / "missing"),
+        rc, out, _ = self.health(HEALTH_URL=None, FAKE_CODE="000", FAKE_RC="7",
+                                 TMPDIR=str(self.tmp / "missing"),
                                  FAKE_ERR="curl: (7) Failed to connect to example.invalid port 443")
         self.assertEqual(rc, 0)
         self.assertEqual(out.strip(), "health: no running target "
-                         "(https://example.invalid/: Failed to connect to example.invalid port 443)")
+                         "(%s: Failed to connect to example.invalid port 443)" % DEFAULT_URL)
 
     def test_health_connection_failures(self):
+        # 기본(옵트인 안 함): 접속 불가는 no running target / 0. 빈 HEALTH_URL·HEALTH_REQUIRE=0도 같다.
         for code in ("56",):  # 7(연결 거부)은 위에서 본다
+            for extra in ({}, {"HEALTH_REQUIRE": "0"}, {"HEALTH_REQUIRE": ""}, {"HEALTH_URL": ""}):
+                with self.subTest(curl_exit=code, **extra):
+                    env = {"HEALTH_URL": None}
+                    env.update(extra)
+                    rc, out, _ = self.health(FAKE_CODE="000", FAKE_RC=code,
+                                             FAKE_ERR="curl: (%s) x" % code, **env)
+                    self.assertEqual((rc, out.strip()),
+                                     (0, "health: no running target (%s: x)" % DEFAULT_URL))
+
+    def test_health_require_unreachable_fails(self):
+        # 고치기 전: HEALTH_REQUIRE=1이어도 접속 불가면 no running target / 0 (거짓 통과)
+        for code in ("6", "7", "28", "56"):
             with self.subTest(curl_exit=code):
-                rc, out, _ = self.health(FAKE_CODE="000", FAKE_RC=code, FAKE_ERR="curl: (%s) x" % code)
+                rc, out, _ = self.health(HEALTH_URL=None, HEALTH_REQUIRE="1", FAKE_CODE="000",
+                                         FAKE_RC=code, FAKE_ERR="curl: (%s) x" % code)
                 self.assertEqual((rc, out.strip()),
-                                 (0, "health: no running target (https://example.invalid/: x)"))
+                                 (1, "health: FAIL %s (접속할 수 없음: x) (required)" % DEFAULT_URL))
+                self.assertNotIn("no running target", out)
+
+    def test_health_explicit_url_unreachable_fails(self):
+        # HEALTH_URL을 직접 주면 그 주소가 떠 있어야 한다 (HEALTH_REQUIRE=0이어도)
+        for extra in ({}, {"HEALTH_REQUIRE": "0"}):
+            with self.subTest(**extra):
+                rc, out, _ = self.health(FAKE_CODE="000", FAKE_RC="7",
+                                         FAKE_ERR="curl: (7) Failed to connect", **extra)
+                self.assertEqual(rc, 1)
+                self.assertEqual(out.strip(), "health: FAIL https://example.invalid/ "
+                                 "(접속할 수 없음: Failed to connect) (required)")
+
+    def test_health_require_ok(self):
+        # 엄격 모드에서도 200은 통과, 200이 아닌 응답은 그대로 실패
+        rc, out, _ = self.health(HEALTH_URL=None, HEALTH_REQUIRE="1", FAKE_CODE="200")
+        self.assertEqual((rc, out.strip()), (0, "health: ok %s 200" % DEFAULT_URL))
+        self.assertEqual(self.curl_calls(), 1)
+        rc, out, _ = self.health(HEALTH_REQUIRE="1", FAKE_CODE="503")
+        self.assertEqual((rc, out.strip()), (1, "health: FAIL https://example.invalid/ 503"))
+
+    def test_health_require_bad_value(self):
+        # 오타(yes, true, 2 …)로 엄격 모드가 조용히 꺼지지 않게: 요청 없이 실패
+        for value in ("yes", "true", "2", " 1"):
+            with self.subTest(HEALTH_REQUIRE=value):
+                rc, out, _ = self.health(HEALTH_URL=None, HEALTH_REQUIRE=value,
+                                         FAKE_CODE="000", FAKE_RC="7", FAKE_ERR="curl: (7) x")
+                self.assertEqual(rc, 1)
+                self.assertTrue(out.startswith("health: FAIL (HEALTH_REQUIRE=%s:" % value), out)
+        self.assertEqual(self.curl_calls(), 0)
 
     def test_health_request_not_sent(self):
         # 잘못된 주소, 그 밖의 curl 오류: 요청을 보내지 못함 → 실패
